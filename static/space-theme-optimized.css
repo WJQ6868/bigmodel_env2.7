@@ -1,0 +1,324 @@
+/* 宇宙主题样式 - 性能优化版本 */
+
+/* 深空渐变背景（使用CSS渐变代替大量DOM元素）*/
+body {
+    background: 
+        radial-gradient(2px 2px at 20% 30%, white, transparent),
+        radial-gradient(2px 2px at 60% 70%, white, transparent),
+        radial-gradient(1px 1px at 50% 50%, white, transparent),
+        radial-gradient(1px 1px at 80% 10%, white, transparent),
+        radial-gradient(2px 2px at 90% 60%, white, transparent),
+        radial-gradient(1px 1px at 33% 80%, white, transparent),
+        radial-gradient(1px 1px at 15% 90%, white, transparent),
+        linear-gradient(135deg, #1B2735 0%, #090A0F 100%);
+    background-size: 
+        200% 200%,
+        200% 200%,
+        200% 200%,
+        200% 200%,
+        200% 200%,
+        200% 200%,
+        200% 200%,
+        100% 100%;
+    background-repeat: repeat;
+    position: relative;
+    overflow-x: hidden;
+    animation: stars-move 120s linear infinite;
+}
+
+@keyframes stars-move {
+    0% { background-position: 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+    100% { background-position: 100% 100%, -100% -100%, 50% 50%, -50% -50%, 100% -100%, -100% 100%, 50% -50%, 0% 0%; }
+}
+
+/* 星云效果层 */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(ellipse at 20% 30%, rgba(120, 50, 150, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 70%, rgba(50, 100, 200, 0.1) 0%, transparent 50%);
+    z-index: -1;
+    animation: nebula-float 15s ease-in-out infinite;
+}
+
+@keyframes nebula-float {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.6; }
+}
+
+/* 星星容器（简化版，减少星星数量）*/
+#stars-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.stars-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* 单个星星 */
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    will-change: opacity, transform;
+}
+
+/* 使用CSS animation代替JS，性能更好 */
+@keyframes twinkle-fast {
+    0%, 100% { 
+        opacity: 0.3; 
+        transform: scale(0.9);
+    }
+    50% { 
+        opacity: 1; 
+        transform: scale(1.1);
+    }
+}
+
+.star-twinkle {
+    animation: twinkle-fast var(--duration, 3s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+}
+
+/* 流星效果（使用CSS动画，更流畅）*/
+.shooting-star {
+    position: fixed;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.8);
+    z-index: 1;
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+.shooting-star::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 1) 0%, transparent 100%);
+    transform-origin: 0 0;
+    transform: rotate(var(--trail-angle, -45deg));
+}
+
+.shooting-star-active {
+    animation: shooting 3s ease-out forwards;
+}
+
+@keyframes shooting {
+    0% {
+        opacity: 1;
+        transform: translateX(0) translateY(0) scale(0.5);
+    }
+    10% {
+        opacity: 1;
+        transform: translateX(calc(var(--x) * 0.1)) translateY(calc(var(--y) * 0.1)) scale(1);
+    }
+    90% {
+        opacity: 1;
+        transform: translateX(calc(var(--x) * 0.9)) translateY(calc(var(--y) * 0.9)) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(var(--x)) translateY(var(--y)) scale(0.5);
+    }
+}
+
+/* 主标题样式 */
+.header {
+    text-align: center;
+    color: white;
+    padding: 3rem 0 2rem;
+    position: relative;
+    z-index: 2;
+}
+
+.header h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3),
+                 0 0 20px rgba(255, 255, 255, 0.2);
+    margin-bottom: 0.5rem;
+}
+
+.header p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+/* 模型卡片样式 */
+.model-card {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    position: relative;
+    z-index: 2;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.model-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* 模型按钮样式 */
+.model-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.model-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 8px 20px rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.model-btn.active {
+    background: rgba(100, 150, 255, 0.5);
+    border-color: rgba(100, 150, 255, 0.7);
+    box-shadow: 0 8px 25px rgba(100, 150, 255, 0.4);
+}
+
+/* 输入框样式 */
+.chat-input-container {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 25px;
+    padding: 1rem;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.chat-input {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    border-radius: 15px;
+    padding: 0.8rem 1.2rem;
+}
+
+.chat-input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.chat-input:focus {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+    color: white;
+    outline: none;
+}
+
+/* 发送按钮 */
+.send-btn {
+    background: rgba(100, 150, 255, 0.4);
+    border: 1px solid rgba(100, 150, 255, 0.6);
+    color: white;
+    border-radius: 15px;
+    padding: 0.8rem 2rem;
+    transition: all 0.3s ease;
+}
+
+.send-btn:hover {
+    background: rgba(100, 150, 255, 0.6);
+    box-shadow: 0 8px 25px rgba(100, 150, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+/* 主题切换按钮 */
+.theme-switcher {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 9999;
+}
+
+.theme-btn {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: rgba(60, 80, 120, 0.4);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 2px solid rgba(120, 150, 200, 0.5);
+    color: #E8F4FF;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.theme-btn:hover {
+    background: rgba(80, 100, 140, 0.5);
+    box-shadow: 0 6px 25px rgba(120, 170, 255, 0.45);
+    transform: scale(1.05);
+}
+
+/* 隐藏非宇宙主题元素 */
+body:not(.space-theme) #stars-container,
+body:not(.space-theme) .shooting-star {
+    display: none;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 2rem;
+    }
+    
+    .header p {
+        font-size: 1rem;
+    }
+    
+    .model-card {
+        padding: 1.5rem;
+    }
+    
+    .theme-btn {
+        width: 48px;
+        height: 48px;
+        font-size: 1.1rem;
+    }
+}
+
+/* 性能优化：减少重绘 */
+* {
+    backface-visibility: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+

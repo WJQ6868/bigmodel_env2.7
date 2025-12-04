@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理员面板 - Magicpen Bigmodel</title>
+    <!-- 页面版本: v20251025_375240 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='space-theme.css', v=version) }}" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* 鼠标跟随粒子线条效果 */
+        .particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        /* 背景设置面板 */
+        .background-settings {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .background-settings h5 {
+            color: white;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+        
+        .color-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .color-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .color-control label {
+            color: white;
+            font-size: 0.9rem;
+            min-width: 60px;
+            font-weight: 500;
+        }
+        
+        .color-control input[type="color"] {
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: transparent;
+        }
+        
+        .color-control input[type="range"] {
+            flex: 1;
+            height: 6px;
+            border-radius: 3px;
+            background: rgba(255, 255, 255, 0.3);
+            outline: none;
+            cursor: pointer;
+        }
+        
+        .color-control input[type="range"]::-webkit-slider-thumb {
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: white;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        }
+        
+        .color-control input[type="range"]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: white;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn-group-settings {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .btn-save, .btn-reset {
+            flex: 1;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        
+        .btn-save {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+        }
+        
+        .btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(40, 167, 69, 0.4);
+        }
+        
+        .btn-reset {
+            background: linear-gradient(135deg, #dc3545 0%, #fd7e14 100%);
+            color: white;
+        }
+        
+        .btn-reset:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(220, 53, 69, 0.4);
+        }
+        
+        .admin-container {
+            padding: 2rem 0;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .admin-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: white;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .admin-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 0.5rem;
+        }
+        
+        .admin-card {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+        
+        .admin-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .admin-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+            border-radius: 20px;
+            z-index: -1;
+        }
+        
+        .gpu-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-height: 450px;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+        
+        /* 自定义滚动条样式 */
+        .gpu-card::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .gpu-card::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 3px;
+        }
+        
+        .gpu-card::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 3px;
+        }
+        
+        .gpu-card::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+        
+        .gpu-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        
+        .gpu-title {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        
+        .gpu-name {
+            display: block;
+            font-size: 0.8rem;
+            opacity: 0.8;
+            font-weight: normal;
+        }
+        
+        .gpu-status-badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .gpu-active {
+            background: rgba(40, 167, 69, 0.2);
+            color: #28a745;
+            border: 1px solid rgba(40, 167, 69, 0.3);
+        }
+        
+        .gpu-inactive {
+            background: rgba(108, 117, 125, 0.2);
+            color: #6c757d;
+            border: 1px solid rgba(108, 117, 125, 0.3);
+        }
+        
+        .gpu-memory-bar {
+            margin-bottom: 8px;
+        }
+        
+        .memory-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            margin-bottom: 4px;
+            opacity: 0.9;
+        }
+        
+        .gpu-utilization {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+        
+        .utilization-label {
+            color: #17a2b8;
+        }
+        
+        .memory-percent {
+            font-weight: 600;
+        }
+        
+        .model-table {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .table th {
+            background: linear-gradient(45deg, rgba(102, 126, 234, 0.8), rgba(118, 75, 162, 0.8));
+            color: white;
+            border: none;
+            font-weight: 600;
+        }
+        
+        .table td {
+            vertical-align: middle;
+            border-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            background: transparent;
+        }
+        
+        .table td:nth-child(3) {
+            max-width: 200px;
+            height: 60px;
+            overflow-y: auto;
+            padding: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+        
+        .status-badge {
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .status-normal {
+            background: rgba(40, 167, 69, 0.1);
+            color: #28a745;
+            border: 1px solid rgba(40, 167, 69, 0.3);
+        }
+        
+        .status-abnormal {
+            background: rgba(220, 53, 69, 0.1);
+            color: #dc3545;
+            border: 1px solid rgba(220, 53, 69, 0.3);
+        }
+        
+        .btn-admin {
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin: 0.1rem;
+        }
+        
+        .btn-status {
+            background: linear-gradient(135deg, #17a2b8 0%, #6f42c1 100%);
+            border: none;
+            color: white;
+        }
+        
+        .btn-status:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(23, 162, 184, 0.4);
+            color: white;
+        }
+        
+        .form-control {
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+            padding: 0.75rem;
+        }
+        
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        
+        textarea.form-control {
+            height: 80px;
+            resize: vertical;
+            overflow-y: auto;
+        }
+        
+        /* 管理员面板滚动条样式 */
+        textarea.form-control::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        textarea.form-control::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.03);
+            border-radius: 8px;
+            margin: 4px 0;
+        }
+        
+        textarea.form-control::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        textarea.form-control::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+        }
+        
+        /* 表格描述列滚动条样式 */
+        table td:nth-child(3) {
+            height: 60px;
+            overflow-y: auto;
+        }
+        
+        table td:nth-child(3)::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+        table td:nth-child(3)::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.02);
+            border-radius: 6px;
+            margin: 2px 0;
+        }
+        
+        table td:nth-child(3)::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        table td:nth-child(3)::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+        }
+        
+        /* 表格行hover效果 */
+        .table-hover tbody tr:hover {
+            background-color: rgba(255, 255, 255, 0.1) !important;
+        }
+        
+        .modal-content {
+            border-radius: 15px;
+            border: none;
+        }
+        
+        .modal-header {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 15px 15px 0 0;
+        }
+        
+        /* 分配分类模态框样式 */
+        #assignCategorySelect option {
+            padding: 8px;
+            margin: 2px 0;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        #assignCategorySelect option:checked {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+            color: white !important;
+        }
+        
+        #assignCategorySelect:focus {
+            border-color: #667eea !important;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25) !important;
+        }
+        
+        .model-number-admin {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin: 0 auto;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+
+<script>
+// 简单直接的分配分类函数
+// 处理按钮点击
+window.handleAssignCategoryClick = function(button) {
+    const modelId = parseInt(button.getAttribute('data-model-id'));
+    const userType = button.getAttribute('data-user-type');
+    const categoriesStr = button.getAttribute('data-categories');
+    
+    console.log('点击分配按钮:', modelId, userType);
+    
+    let currentCategories = [];
+    try {
+        currentCategories = JSON.parse(categoriesStr);
+    } catch(e) {
+        currentCategories = ['other'];
+    }
+    
+    // 填充表单
+    document.getElementById('assignModelId').value = modelId;
+    document.getElementById('assignModelUser').value = userType;
+    
+    // 加载分类列表
+    fetch('/api/categories')
+        .then(r => r.json())
+        .then(data => {
+            const categories = data[userType] || [];
+            const select = document.getElementById('assignCategorySelect');
+            select.innerHTML = categories.map(cat => 
+                `<option value="${cat.id}" ${currentCategories.includes(cat.id) ? 'selected' : ''}>${cat.name}</option>`
+            ).join('');
+            
+            // 显示模态框
+            new bootstrap.Modal(document.getElementById('assignCategoryModal')).show();
+        })
+        .catch(e => alert('加载失败: ' + e.message));
+}
+
+function assignCategory(btn, modelId, userType) {
+    console.log('分配分类:', modelId, userType);
+    
+    // 获取当前分类
+    const row = btn.closest('tr');
+    const categoryBadges = row.querySelectorAll('.badge');
+    let currentCategories = [];
+    categoryBadges.forEach(badge => {
+        const text = badge.textContent.trim();
+        if (text) currentCategories.push(text);
+    });
+    
+    console.log('当前分类:', currentCategories);
+    
+    // 填充表单
+    document.getElementById('assignModelId').value = modelId;
+    document.getElementById('assignModelUser').value = userType;
+    
+    // 加载分类列表
+    fetch('/api/categories')
+        .then(r => r.json())
+        .then(data => {
+            const categories = data[userType] || [];
+            const select = document.getElementById('assignCategorySelect');
+            select.innerHTML = categories.map(cat => 
+                `<option value="${cat.id}" ${currentCategories.includes(cat.id) ? 'selected' : ''}>${cat.name}</option>`
+            ).join('');
+            
+            // 显示模态框
+            new bootstrap.Modal(document.getElementById('assignCategoryModal')).show();
+        })
+        .catch(e => alert('加载失败: ' + e.message));
+}
+
+// 保存分类
+window.saveAssignCategory = function() {
+    const modelId = document.getElementById('assignModelId').value;
+    const select = document.getElementById('assignCategorySelect');
+    const categoryIds = Array.from(select.selectedOptions).map(o => o.value);
+    
+    console.log('保存:', modelId, categoryIds);
+    
+    if (categoryIds.length === 0) {
+        alert('请至少选择一个分类');
+        return;
+    }
+    
+    fetch('/api/model/' + modelId + '/category', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({category_ids: categoryIds})
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.success) {
+            alert('分类已更新');
+            location.reload();
+        } else {
+            alert('更新失败: ' + data.message);
+        }
+    })
+    .catch(e => alert('保存失败: ' + e.message));
+}
+</script>
+
+<script>
+// 编辑模型管理函数
+(function() {
+    "use strict";
+    
+    // 编辑模型
+    window.editModel = function(modelId) {
+        console.log("🎯 [EditModel] 被调用, modelId:", modelId, "类型:", typeof modelId);
+        
+        // 从页面数据获取模型列表
+        var modelsData = document.getElementById('modelsData');
+        if (!modelsData) {
+            console.error("❌ 找不到 modelsData 元素");
+            alert("页面数据加载失败");
+            return;
+        }
+        
+        var models;
+        try {
+            models = JSON.parse(modelsData.textContent);
+            console.log("📊 模型总数:", models.length);
+        } catch(e) {
+            console.error("❌ 解析模型数据失败:", e);
+            alert("模型数据解析失败");
+            return;
+        }
+        
+        // 查找模型（使用宽松比较）
+        var model = models.find(function(m) { return m.id == modelId; });
+        if (!model) {
+            console.error("❌ 找不到模型, modelId:", modelId);
+            console.log("可用的模型 IDs:", models.map(function(m) { return m.id; }));
+            alert("模型不存在");
+            return;
+        }
+        console.log("✅ 找到模型:", model.name);
+        
+        // 填充编辑表单
+        document.getElementById("editModelId").value = model.id;
+        document.getElementById("editName").value = model.name;
+        document.getElementById("editApiUrl").value = model.api_url;
+        document.getElementById("editServicePath").value = model.service_path;
+        document.getElementById("editStartScript").value = model.start_script;
+        document.getElementById("editStopScript").value = model.stop_script || "stop.sh";
+        document.getElementById("editDescription").value = model.description;
+        
+        // 显示编辑模态框
+        var editModal = new bootstrap.Modal(document.getElementById('editModelModal'));
+        editModal.show();
+    };
+    
+    // 保存模型编辑
+    window.saveModelEdit = function() {
+        var form = document.getElementById("editModelForm");
+        var formData = new FormData(form);
+        var data = Object.fromEntries(formData.entries());
+        var modelId = data.id;
+        delete data.id;
+        
+        fetch("/api/update_model/" + modelId, {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(data)
+        })
+        .then(function(response) { return response.json(); })
+        .then(function(data) {
+            if (data.success) {
+                alert("模型更新成功");
+                location.reload();
+            } else {
+                alert("更新失败: " + data.message);
+            }
+        })
+        .catch(function(error) {
+            alert("更新失败: " + error.message);
+        });
+    };
+    
+    // 删除模型
+    window.deleteModel = function(modelId) {
+        if (confirm('确定要删除这个模型吗？')) {
+            fetch("/api/delete_model/" + modelId, {
+                method: 'DELETE'
+            })
+            .then(function(response) { return response.json(); })
+            .then(function(data) {
+                if (data.success) {
+                    alert('模型删除成功');
+                    location.reload();
+                } else {
+                    alert('删除失败: ' + data.message);
+                }
+            })
+            .catch(function(error) {
+                alert('删除失败: ' + error.message);
+            });
+        }
+    };
+    
+    console.log("[Admin Panel] 编辑函数已加载 ✓");
+})();
+</script>
+
+
+<script>
+// ============ 分类种类管理模块 ============
+window.categoryManager = (function() {
+    "use strict";
+    
+    // 获取当前选择的用户类型
+    function getCurrentUserType() {
+        var select = document.getElementById('catManageUserType');
+        return select ? select.value : 'bairuowei';
+    }
+    
+    // 加载分类列表
+    function loadCategories() {
+        var userType = getCurrentUserType();
+        console.log("🏷️ [CategoryManager] 加载分类种类，用户:", userType);
+        
+        var tbody = document.getElementById('catManageTableBody');
+        if (!tbody) {
+            console.error("❌ 找不到表格元素");
+            return;
+        }
+        
+        tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted">正在加载...</td></tr>';
+        
+        fetch('/api/categories')
+            .then(function(r) { return r.json(); })
+            .then(function(data) {
+                console.log("✅ 分类数据:", data);
+                
+                var categories = data[userType] || [];
+                
+                if (categories.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted">暂无分类种类，请添加</td></tr>';
+                    return;
+                }
+                
+                var html = '';
+                for (var i = 0; i < categories.length; i++) {
+                    var cat = categories[i];
+                    html += '<tr>' +
+                        '<td><code style="color: #00d4ff;">' + cat.id + '</code></td>' +
+                        '<td>' + cat.name + '</td>' +
+                        '<td><i class="fas ' + cat.icon + '" style="color: #00d4ff;"></i> <span class="text-muted">' + cat.icon + '</span></td>' +
+                        '<td>' +
+                            '<button class="btn btn-warning btn-sm me-2" onclick="window.categoryManager.showEditModal(\'' + cat.id + '\')"><i class="fas fa-edit"></i> 编辑</button>' +
+                            '<button class="btn btn-danger btn-sm" onclick="window.categoryManager.deleteCategory(\'' + cat.id + '\')"><i class="fas fa-trash"></i> 删除</button>' +
+                        '</td>' +
+                    '</tr>';
+                }
+                
+                tbody.innerHTML = html;
+            })
+            .catch(function(error) {
+                console.error("❌ 加载失败:", error);
+                tbody.innerHTML = '<tr><td colspan="4" class="text-center text-danger">加载失败: ' + error.message + '</td></tr>';
+            });
+    }
+    
+    // 显示添加模态框
+    function showAddModal() {
+        // 创建模态框HTML
+        var modalHTML = '<div class="modal fade" id="catManageAddModal" tabindex="-1">' +
+            '<div class="modal-dialog">' +
+                '<div class="modal-content" style="background: rgba(30, 30, 50, 0.95); color: white;">' +
+                    '<div class="modal-header">' +
+                        '<h5 class="modal-title"><i class="fas fa-plus"></i> 添加新分类种类</h5>' +
+                        '<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>' +
+                    '</div>' +
+                    '<div class="modal-body">' +
+                        '<div class="mb-3">' +
+                            '<label class="form-label">分类ID *</label>' +
+                            '<input type="text" class="form-control" id="catAddId" placeholder="例如: ai_chat" style="background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2);">' +
+                            '<small class="text-muted">英文小写，下划线分隔</small>' +
+                        '</div>' +
+                        '<div class="mb-3">' +
+                            '<label class="form-label">分类名称 *</label>' +
+                            '<input type="text" class="form-control" id="catAddName" placeholder="例如: AI对话" style="background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2);">' +
+                        '</div>' +
+                        '<div class="mb-3">' +
+                            '<label class="form-label">图标类名 *</label>' +
+                            '<input type="text" class="form-control" id="catAddIcon" placeholder="例如: fa-comments" style="background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2);">' +
+                            '<small class="text-muted">Font Awesome 图标类名，<a href="https://fontawesome.com/icons" target="_blank" style="color: #00d4ff;">查看图标</a></small>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="modal-footer">' +
+                        '<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>' +
+                        '<button type="button" class="btn btn-success" onclick="window.categoryManager.addCategory()"><i class="fas fa-check"></i> 添加</button>' +
+                    '</div>' +
+                '</div>' +
+            '</div>' +
+        '</div>';
+        
+        // 移除旧的模态框
+        var oldModal = document.getElementById('catManageAddModal');
+        if (oldModal) {
+            oldModal.remove();
+        }
+        
+        // 插入新模态框
+        document.body.insertAdjacentHTML('beforeend', modalHTML);
+        
+        // 显示模态框
+        var modal = new bootstrap.Modal(document.getElementById('catManageAddModal'));
+        modal.show();
+    }
+    
+    // 添加分类
+    function addCategory() {
+        var userType = getCurrentUserType();
+        var id = document.getElementById('catAddId').value.trim();
+        var name = document.getElementById('catAddName').value.trim();
+        var icon = document.getElementById('catAddIcon').value.trim();
+        
+        if (!id || !name || !icon) {
+            alert('所有字段都必须填写');
+            return;
+        }
+        
+        // 验证ID格式
+        if (!/^[a-z0-9_]+$/.test(id)) {
+            alert('分类ID只能包含小写字母、数字和下划线');
+            return;
+        }
+        
+        console.log("➕ [CategoryManager] 添加分类:", {userType: userType, id: id, name: name, icon: icon});
+        
+        fetch('/api/categories/' + userType + '/add', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({id: id, name: name, icon: icon})
+        })
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+            if (data.success) {
+                alert('✅ 分类添加成功！');
+                bootstrap.Modal.getInstance(document.getElementById('catManageAddModal')).hide();
+                loadCategories();
+            } else {
+                alert('❌ 添加失败: ' + data.message);
+            }
+        })
+        .catch(function(e) {
+            alert('❌ 添加失败: ' + e.message);
+        });
+    }
+    
+    // 显示编辑模态框
+    function showEditModal(categoryId) {
+        var userType = getCurrentUserType();
+        console.log("✏️ [CategoryManager] 编辑分类:", categoryId);
+        
+        // 先获取分类信息
+        fetch('/api/categories')
+            .then(function(r) { return r.json(); })
+            .then(function(data) {
+                var categories = data[userType] || [];
+                var category = null;
+                for (var i = 0; i < categories.length; i++) {
+                    if (categories[i].id === categoryId) {
+                        category = categories[i];
+                        break;
+                    }
+                }
+                
+                if (!category) {
+                    alert('找不到该分类');
+                    return;
+                }
+                
+                // 创建编辑模态框
+                var modalHTML = '<div class="modal fade" id="catManageEditModal" tabindex="-1">' +
+                    '<div class="modal-dialog">' +
+                        '<div class="modal-content" style="background: rgba(30, 30, 50, 0.95); color: white;">' +
+                            '<div class="modal-header">' +
+                                '<h5 class="modal-title"><i class="fas fa-edit"></i> 编辑分类种类</h5>' +
+                                '<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>' +
+                            '</div>' +
+                            '<div class="modal-body">' +
+                                '<input type="hidden" id="catEditOldId" value="' + category.id + '">' +
+                                '<div class="mb-3">' +
+                                    '<label class="form-label">分类ID *</label>' +
+                                    '<input type="text" class="form-control" id="catEditId" value="' + category.id + '" style="background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2);">' +
+                                '</div>' +
+                                '<div class="mb-3">' +
+                                    '<label class="form-label">分类名称 *</label>' +
+                                    '<input type="text" class="form-control" id="catEditName" value="' + category.name + '" style="background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2);">' +
+                                '</div>' +
+                                '<div class="mb-3">' +
+                                    '<label class="form-label">图标类名 *</label>' +
+                                    '<input type="text" class="form-control" id="catEditIcon" value="' + category.icon + '" style="background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2);">' +
+                                '</div>' +
+                            '</div>' +
+                            '<div class="modal-footer">' +
+                                '<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>' +
+                                '<button type="button" class="btn btn-primary" onclick="window.categoryManager.saveEdit()"><i class="fas fa-save"></i> 保存</button>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>' +
+                '</div>';
+                
+                // 移除旧模态框
+                var oldModal = document.getElementById('catManageEditModal');
+                if (oldModal) {
+                    oldModal.remove();
+                }
+                
+                // 插入并显示
+                document.body.insertAdjacentHTML('beforeend', modalHTML);
+                var modal = new bootstrap.Modal(document.getElementById('catManageEditModal'));
+                modal.show();
+            })
+            .catch(function(e) {
+                alert('加载失败: ' + e.message);
+            });
+    }
+    
+    // 保存编辑
+    function saveEdit() {
+        var userType = getCurrentUserType();
+        var oldId = document.getElementById('catEditOldId').value;
+        var newId = document.getElementById('catEditId').value.trim();
+        var name = document.getElementById('catEditName').value.trim();
+        var icon = document.getElementById('catEditIcon').value.trim();
+        
+        if (!newId || !name || !icon) {
+            alert('所有字段都必须填写');
+            return;
+        }
+        
+        console.log("💾 [CategoryManager] 保存编辑:", {oldId: oldId, newId: newId, name: name, icon: icon});
+        
+        fetch('/api/categories/' + userType + '/' + oldId, {
+            method: 'PUT',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({id: newId, name: name, icon: icon})
+        })
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+            if (data.success) {
+                alert('✅ 分类更新成功！');
+                bootstrap.Modal.getInstance(document.getElementById('catManageEditModal')).hide();
+                loadCategories();
+            } else {
+                alert('❌ 更新失败: ' + data.message);
+            }
+        })
+        .catch(function(e) {
+            alert('❌ 更新失败: ' + e.message);
+        });
+    }
+    
+    // 删除分类
+    function deleteCategory(categoryId) {
+        if (!confirm('确定要删除分类种类 "' + categoryId + '" 吗？\n\n注意：已分配该分类的模型不会受影响，但该分类将不可再用于新的分配。')) {
+            return;
+        }
+        
+        var userType = getCurrentUserType();
+        console.log("🗑️ [CategoryManager] 删除分类:", categoryId);
+        
+        fetch('/api/categories/' + userType + '/' + categoryId, {
+            method: 'DELETE'
+        })
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+            if (data.success) {
+                alert('✅ 分类删除成功！');
+                loadCategories();
+            } else {
+                alert('❌ 删除失败: ' + data.message);
+            }
+        })
+        .catch(function(e) {
+            alert('❌ 删除失败: ' + e.message);
+        });
+    }
+    
+    // 暴露公共方法
+    return {
+        loadCategories: loadCategories,
+        showAddModal: showAddModal,
+        addCategory: addCategory,
+        showEditModal: showEditModal,
+        saveEdit: saveEdit,
+        deleteCategory: deleteCategory
+    };
+})();
+
+console.log("[CategoryManager] ✅ 分类种类管理模块已加载");
+</script>
+
+</head>
+<body>
+    <!-- 模型数据存储 -->
+    <script type="application/json" id="modelsData">{{ models | tojson }}</script>
+
+    <!-- 粒子画布 -->
+    <canvas class="particle-canvas" id="particleCanvas"></canvas>
+    
+    
+    <div class="container admin-container">
+        <div class="admin-header">
+            <h1><i class="fas fa-user-shield"></i> 管理员面板</h1>
+            <p>大模型服务管理系统</p>
+            
+            <!-- 背景设置面板 -->
+            <div class="background-settings">
+                <h5><i class="fas fa-palette"></i> 背景颜色设置</h5>
+                <div class="color-controls">
+                    <div class="color-control">
+                        <label>粒子:</label>
+                        <input type="color" id="particleColor" value="#ffffff">
+                        <input type="range" id="particleOpacity" min="0" max="1" step="0.1" value="0.8">
+                    </div>
+                    <div class="color-control">
+                        <label>线条:</label>
+                        <input type="color" id="lineColor" value="#667eea">
+                        <input type="range" id="lineOpacity" min="0" max="1" step="0.1" value="0.6">
+                    </div>
+                    <div class="color-control">
+                        <label>背景:</label>
+                        <input type="color" id="bgColor" value="#667eea">
+                        <input type="range" id="bgOpacity" min="0" max="1" step="0.1" value="0.3">
+                    </div>
+                    <div class="btn-group-settings">
+                        <button class="btn-save" onclick="saveBackgroundSettings()">
+                            <i class="fas fa-save"></i> 保存设置
+                        </button>
+                        <button class="btn-reset" onclick="resetBackgroundSettings()">
+                            <i class="fas fa-undo"></i> 重置默认
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- GPU信息显示 -->
+            <div class="gpu-info mb-4">
+                <div class="row justify-content-center">
+                    <div class="col-12">
+                        <div class="card bg-light bg-opacity-25 text-white">
+                            <div class="card-header text-center">
+                                <h5 class="mb-0"><i class="fas fa-microchip"></i> GPU 使用情况</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    {% for gpu in gpu_info %}
+                                    <div class="col-md-6 mb-3">
+                                        <div class="gpu-card" data-gpu-id="{{ gpu.gpu_id }}">
+                                            <div class="gpu-header">
+                                                <h6 class="gpu-title"><!-- v1761357731 -->
+                                                    <i class="fas fa-microchip"></i> 
+                                                    GPU {{ gpu.gpu_id }}
+                                                    <small class="gpu-name">{{ gpu.name }}</small>
+                                                </h6>
+                                                <span class="gpu-status-badge {{ 'gpu-active' if gpu.memory_percent > 0 else 'gpu-inactive' }}">
+                                                    {{ '使用中' if gpu.memory_percent > 0 else '空闲' }}
+                                                </span>
+                                            </div>
+                                            <div class="gpu-memory-bar">
+                                                <div class="memory-label">
+                                                    <span>显存使用</span>
+                                                    <span>{{ gpu.memory_used }}MB / {{ gpu.memory_total }}MB</span>
+                                                </div>
+                                                <div class="progress mb-2" style="height: 12px;">
+                                                    <div class="progress-bar bg-{{ 'danger' if gpu.memory_percent > 80 else 'warning' if gpu.memory_percent > 60 else 'success' }}" 
+                                                         style="width: {{ gpu.memory_percent }}%"></div>
+                                                </div>
+                                                
+                                                {# 显示GPU上运行的模型详情 - DEBUG: {{ gpu.gpu_id }} has {{ gpu.models|length if gpu.models else 0 }} models #}
+                                                {% if gpu.models and gpu.models|length > 0 %}
+                                                <div class="gpu-models-detail mt-2" data-gpu-models="{{ gpu.gpu_id }}">
+                                                    <div class="models-label mb-1" style="font-size: 11px; color: rgba(255,255,255,0.7);">
+                                                        <i class="fas fa-cube"></i> 运行的模型:
+                                                    </div>
+                                                    {% for model in gpu.models %}
+                                                    <div class="model-item mb-1" style="font-size: 11px;">
+                                                        <div class="d-flex justify-content-between align-items-center mb-1">
+                                                            <span class="model-name" style="color: rgba(255,255,255,0.9);">
+                                                                <i class="fas fa-circle" style="color: {{ ['#4CAF50', '#2196F3', '#FF9800', '#E91E63', '#9C27B0', '#00BCD4'][loop.index0 % 6] }}; font-size: 8px;"></i>
+                                                                {{ model.name }}
+                                                            </span>
+                                                            <span class="model-percent" style="color: rgba(255,255,255,0.8); font-weight: bold;">
+                                                                {{ model.memory_percent }}%
+                                                            </span>
+                                                        </div>
+                                                        <div class="progress" style="height: 6px; background: rgba(255,255,255,0.1);">
+                                                            <div class="progress-bar" 
+                                                                 style="width: {{ model.memory_percent }}%; background: {{ ['#4CAF50', '#2196F3', '#FF9800', '#E91E63', '#9C27B0', '#00BCD4'][loop.index0 % 6] }};">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    {% endfor %}
+                                                </div>
+                                                {% else %}
+                                                <div class="gpu-models-detail mt-2" data-gpu-models="{{ gpu.gpu_id }}">
+                                                    <div class="models-label" style="font-size: 11px; color: rgba(255,255,255,0.5); text-align: center;">
+                                                        <i class="fas fa-moon"></i> 空闲中
+                                                    </div>
+                                                </div>
+                                                {% endif %}
+                                                
+                                                <div class="gpu-utilization mt-2">
+                                                    <span class="utilization-label">利用率: {{ gpu.utilization }}%</span>
+                                                    <span class="memory-percent">{{ gpu.memory_percent }}%</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mb-4">
+                <a href="/" class="btn btn-outline-light btn-lg me-3">
+                    <i class="fas fa-home"></i> 返回首页
+                </a>
+                <a href="/admin/logout" class="btn btn-outline-light btn-lg">
+                    <i class="fas fa-sign-out-alt"></i> 退出登录
+                </a>
+            </div>
+        </div>
+        
+        <!-- 模型管理 -->
+        <div class="admin-card">
+            <h3><i class="fas fa-robot"></i> 模型管理</h3>
+            <div class="text-end mb-3">
+                <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addModelModal">
+                    <i class="fas fa-plus"></i> 添加新模型
+                </button>
+            </div>
+            
+            <div class="model-table">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th width="5%">ID</th>
+                            <th width="12%">模型名称</th>
+                            <th width="15%">描述</th>
+                            <th width="15%">API地址</th>
+                            <th width="8%">账户</th>
+                            <th width="10%">当前分类</th>
+                            <th width="10%">端口状态</th>
+                            <th width="10%">GPU使用</th>
+                            <th width="15%">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for model in models %}
+                        <tr data-model-id="{{ model.id }}">
+                            <td>
+                                <div class="model-number-admin">{{ loop.index }}</div>
+                            </td>
+                            <td>{{ model.name }}</td>
+                            <td>{{ model.description }}</td>
+                            <td>
+                                <a href="{{ model.api_url }}" target="_blank" class="text-decoration-none">
+                                    {{ model.api_url }}
+                                </a>
+                            </td>
+                            <td>
+                                <span class="badge bg-{{ 'primary' if model.user_type == 'bairuowei' else 'info' }}">
+                                    {{ model.user_type }}
+                                </span>
+                            </td>
+                            <td id="category-display-{{ model.id }}">
+                                {% if model.categories %}
+                                    {% for cat in model.categories %}
+                                    <span class="badge bg-secondary me-1">{{ cat }}</span>
+                                    {% endfor %}
+                                {% elif model.category %}
+                                    <span class="badge bg-secondary">{{ model.category }}</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">other</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <span class="badge bg-{{ 'success' if model.port_active else 'danger' }}">
+                                    <i class="fas fa-plug"></i> {{ model.port or '未知' }}
+                                    <br>
+                                    <small>{{ '已激活' if model.port_active else '未激活' }}</small>
+                                </span>
+                            </td>
+                            <td>
+                                {% if model.gpu_usage %}
+                                    {% if model.gpu_usage.is_multi_gpu %}
+                                    {# 多GPU显示 #}
+                                    <div class="gpu-usage-mini multi-gpu">
+                                        <small class="text-muted">
+                                            <i class="fas fa-microchip"></i> 
+                                            {% for gpu in model.gpu_usage.gpus %}
+                                            GPU {{ gpu.gpu_id }}{% if not loop.last %}, {% endif %}
+                                            {% endfor %}
+                                            <div class="progress mt-1" style="height: 4px;">
+                                                <div class="progress-bar bg-{{ 'danger' if model.gpu_usage.total_memory_percent > 80 else 'warning' if model.gpu_usage.total_memory_percent > 60 else 'success' }}" 
+                                                     style="width: {{ model.gpu_usage.total_memory_percent }}%"></div>
+                                            </div>
+                                            <small>{{ model.gpu_usage.total_memory_percent }}% ({{ model.gpu_usage.total_memory_used }}MB)</small>
+                                        </small>
+                                    </div>
+                                    {% else %}
+                                    {# 单GPU显示 #}
+                                    <div class="gpu-usage-mini">
+                                        <small class="text-muted">
+                                            <i class="fas fa-microchip"></i> GPU {{ model.gpu_usage.gpu_id }}
+                                            <div class="progress mt-1" style="height: 4px;">
+                                                <div class="progress-bar bg-{{ 'danger' if model.gpu_usage.model_memory_percent > 80 else 'warning' if model.gpu_usage.model_memory_percent > 60 else 'success' }}" 
+                                                     style="width: {{ model.gpu_usage.model_memory_percent }}%"></div>
+                                            </div>
+                                            <small>{{ model.gpu_usage.model_memory_percent }}%</small>
+                                        </small>
+                                    </div>
+                                    {% endif %}
+                                {% else %}
+                                <small class="text-muted">无GPU信息</small>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-primary btn-admin" 
+                                    data-model-id="{{ model.id }}" 
+                                    data-user-type="{{ model.user_type }}" 
+                                    data-categories='{{ model.categories|tojson if model.categories else (model.category|tojson if model.category else "[\"other\"]") }}'
+                                    onclick="window.handleAssignCategoryClick(this)"
+                                    title="分配分类">
+                                    <i class="fas fa-sitemap"></i> 分配
+                                </button>
+                                <button class="btn btn-warning btn-admin" onclick="window.editModel({{ model.id }})" title="编辑模型">
+                                    <i class="fas fa-edit"></i> 编辑
+                                </button>
+                                <button class="btn btn-danger btn-admin" onclick="window.deleteModel({{ model.id }})" title="删除模型">
+                                    <i class="fas fa-trash"></i> 删除
+                                </button>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    
+
+    <!-- GPU队列监控模型管理 -->
+    <div class="admin-card mt-4">
+        <h3><i class="fas fa-server"></i> GPU队列监控模型管理</h3>
+        <p class="text-muted mb-3">管理GPU队列监控系统中的模型配置，添加新的模型到监控面板中</p>
+        
+        <div class="text-end mb-3">
+            <button class="btn btn-primary" onclick="scanNewModels()">
+                <i class="fas fa-search"></i> 扫描新模型接口
+            </button>
+            <button class="btn btn-success ms-2" data-bs-toggle="modal" data-bs-target="#addQueueModelModal">
+                <i class="fas fa-plus"></i> 手动添加模型
+            </button>
+            <button class="btn btn-info ms-2" onclick="refreshQueueModels()">
+                <i class="fas fa-sync-alt"></i> 刷新列表
+            </button>
+        </div>
+        
+        <!-- 新发现的模型接口 -->
+        <div id="newModelsSection" style="display: none;" class="mb-4">
+            <div class="alert alert-info">
+                <h6><i class="fas fa-lightbulb"></i> 发现新的模型接口</h6>
+                <p class="mb-3">在 bigmodel_api 目录中发现了以下新的模型接口，您可以一键添加到队列监控中：</p>
+                <div id="newModelsList"></div>
+                <div class="mt-3">
+                    <button class="btn btn-success btn-sm" onclick="importAllNewModels()">
+                        <i class="fas fa-download"></i> 导入所有新模型
+                    </button>
+                    <button class="btn btn-secondary btn-sm ms-2" onclick="hideNewModels()">
+                        <i class="fas fa-times"></i> 关闭
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="model-table">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th width="8%">ID</th>
+                        <th width="15%">模型名称</th>
+                        <th width="20%">显示名称</th>
+                        <th width="25%">描述</th>
+                        <th width="8%">图标</th>
+                        <th width="10%">颜色主题</th>
+                        <th width="8%">状态</th>
+                        <th width="6%">操作</th>
+                    </tr>
+                </thead>
+                <tbody id="queueModelsTableBody">
+                    <tr>
+                        <td colspan="8" class="text-center text-muted">正在加载队列模型...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 分类种类管理 -->
+    <div class="container-fluid mt-4" style="background: rgba(255, 255, 255, 0.05); border-radius: 15px; padding: 2rem; backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1);">
+        <h3 style="color: white; margin-bottom: 1.5rem;">
+            <i class="fas fa-tags"></i> 分类种类管理
+            <small class="text-muted" style="font-size: 0.6em; margin-left: 10px;">（定义可用的分类种类）</small>
+        </h3>
+        
+        <!-- 账户选择 -->
+        <div class="mb-3">
+            <label class="form-label" style="color: rgba(255, 255, 255, 0.9);">账户：</label>
+            <select class="form-select" id="catManageUserType" onchange="window.categoryManager.loadCategories()" style="background: rgba(255, 255, 255, 0.1); color: white; border: 1px solid rgba(255, 255, 255, 0.2); max-width: 300px;">
+                <option value="bairuowei">bairuowei</option>
+                <option value="appuser">appuser</option>
+            </select>
+        </div>
+        
+        <!-- 分类列表 -->
+        <div class="model-table">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th width="20%">分类ID</th>
+                        <th width="25%">分类名称</th>
+                        <th width="30%">图标</th>
+                        <th width="25%">操作</th>
+                    </tr>
+                </thead>
+                <tbody id="catManageTableBody">
+                    <tr>
+                        <td colspan="4" class="text-center text-muted">正在加载...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="mt-3 text-end">
+            <button class="btn btn-success" onclick="window.categoryManager.showAddModal()">
+                <i class="fas fa-plus"></i> 添加新分类种类
+            </button>
+        </div>
+    </div>
+
+    </div>
+    <!-- 添加模型模态框 -->
+    <div class="modal fade" id="addModelModal" tabindex="-1" aria-labelledby="addModelModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addModelModalLabel">
+                        <i class="fas fa-plus"></i> 添加新模型
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addModelForm">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="form-label">模型名称</label>
+                                <input type="text" class="form-control" name="name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">API地址</label>
+                                <input type="url" class="form-control" name="api_url" required>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-md-6">
+                                <label class="form-label">服务路径</label>
+                                <input type="text" class="form-control" name="service_path" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">启动脚本</label>
+                                <input type="text" class="form-control" name="start_script" required>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-md-6">
+                                <label class="form-label">停止脚本</label>
+                                <input type="text" class="form-control" name="stop_script" value="stop.sh">
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <label class="form-label">描述</label>
+                            <textarea class="form-control" name="description" rows="3" required></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="addModel()">添加模型</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 编辑模型模态框 -->
+    <div class="modal fade" id="editModelModal" tabindex="-1" aria-labelledby="editModelModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editModelModalLabel">
+                        <i class="fas fa-edit"></i> 编辑模型
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editModelForm">
+                        <input type="hidden" id="editModelId" name="id">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="form-label">模型名称</label>
+                                <input type="text" class="form-control" id="editName" name="name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">API地址</label>
+                                <input type="url" class="form-control" id="editApiUrl" name="api_url" required>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-md-6">
+                                <label class="form-label">服务路径</label>
+                                <input type="text" class="form-control" id="editServicePath" name="service_path" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">启动脚本</label>
+                                <input type="text" class="form-control" id="editStartScript" name="start_script" required>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-md-6">
+                                <label class="form-label">停止脚本</label>
+                                <input type="text" class="form-control" id="editStopScript" name="stop_script">
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <label class="form-label">描述</label>
+                            <textarea class="form-control" id="editDescription" name="description" rows="3" required></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="saveModelEdit()">保存修改</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 添加队列监控模型模态框 -->
+    <div class="modal fade" id="addQueueModelModal" tabindex="-1" aria-labelledby="addQueueModelModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content" style="background: rgba(30, 30, 50, 0.95); color: white;">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addQueueModelModalLabel">
+                        <i class="fas fa-plus"></i> 添加队列监控模型
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i> 
+                        <strong>提示：</strong>建议使用"扫描新模型接口"功能自动发现和导入模型，这样更简单准确。
+                    </div>
+                    <form id="addQueueModelForm">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="form-label">模型ID</label>
+                                <input type="text" class="form-control" name="id" required placeholder="例如: newmodel">
+                                <small class="form-text text-muted">必须与 bigmodel_api/models/ 目录下的文件夹名一致</small>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">显示名称</label>
+                                <input type="text" class="form-control" name="display_name" required placeholder="例如: 新模型">
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-md-12">
+                                <label class="form-label">描述</label>
+                                <textarea class="form-control" name="description" rows="2" required placeholder="模型功能描述"></textarea>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-md-6">
+                                <label class="form-label">图标</label>
+                                <select class="form-select" name="icon" required>
+                                    <option value="">选择图标</option>
+                                    <option value="video">📹 video (视频)</option>
+                                    <option value="scissors">✂️ scissors (剪切)</option>
+                                    <option value="image">🖼️ image (图片)</option>
+                                    <option value="microphone">🎤 microphone (麦克风)</option>
+                                    <option value="music">🎵 music (音乐)</option>
+                                    <option value="volume-up">🔊 volume-up (音量)</option>
+                                    <option value="message-circle">💬 message-circle (消息)</option>
+                                    <option value="cpu">💻 cpu (处理器)</option>
+                                    <option value="brain">🧠 brain (大脑)</option>
+                                    <option value="magic">✨ magic (魔法)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">主要颜色</label>
+                                <input type="color" class="form-control form-control-color" name="primary_color" value="#6366f1" required>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="addQueueModel()">
+                        <i class="fas fa-save"></i> 添加模型
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 分配分类模态框 -->
+    <div class="modal fade" id="assignCategoryModal" tabindex="-1" aria-labelledby="assignCategoryModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content" style="background: rgba(30, 30, 50, 0.95); color: white;">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="assignCategoryModalLabel">
+                        <i class="fas fa-sitemap"></i> 分配模型分类
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="assignModelId">
+                    <input type="hidden" id="assignModelUser">
+                    <div class="mb-3">
+                        <label class="form-label">选择分类（可多选）</label>
+                        <select class="form-select" id="assignCategorySelect" multiple size="8" style="background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2);">
+                            <!-- 动态加载分类选项 -->
+                        </select>
+                        <small class="text-muted">按住 Ctrl/Cmd 可多选</small>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="window.saveAssignCategory()">
+                        <i class="fas fa-save"></i> 保存
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js">
+    // 页面加载完成后初始化
+    
+
+</script>
+
+    
+<script>
+// 页面加载完成后初始化分类管理
+document.addEventListener('DOMContentLoaded', function() {
+    console.log("📄 [Page Loaded] 初始化分类种类管理");
+    if (typeof window.categoryManager !== 'undefined') {
+        window.categoryManager.loadCategories();
+    }
+    
+    // 初始化队列模型管理
+    loadQueueModels();
+});
+
+// ======================== 队列监控模型管理功能 ========================
+
+// 加载队列模型列表
+async function loadQueueModels() {
+    try {
+        const response = await fetch('/api/queue/models');
+        const data = await response.json();
+        
+        const tbody = document.getElementById('queueModelsTableBody');
+        if (!tbody) return;
+        
+        if (!data.success || !data.models || data.models.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted">暂无队列监控模型</td></tr>';
+            return;
+        }
+        
+        tbody.innerHTML = data.models.map((model, index) => `
+            <tr>
+                <td>${model.id}</td>
+                <td>${model.name}</td>
+                <td>${model.display_name}</td>
+                <td title="${model.description}">${model.description.length > 50 ? model.description.substring(0, 50) + '...' : model.description}</td>
+                <td><i class="fas fa-${model.icon}" style="color: ${model.color.primary};"></i> ${model.icon}</td>
+                <td>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <div style="width: 20px; height: 20px; background: ${model.color.primary}; border-radius: 4px;"></div>
+                        <small>${model.color.primary}</small>
+                    </div>
+                </td>
+                <td>
+                    <span class="badge bg-${model.enabled ? 'success' : 'secondary'}">
+                        ${model.enabled ? '启用' : '禁用'}
+                    </span>
+                </td>
+                <td>
+                    <button class="btn btn-sm btn-danger" onclick="deleteQueueModel('${model.id}')" title="删除">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </td>
+            </tr>
+        `).join('');
+        
+        console.log('✅ 队列模型列表加载成功', data.models.length);
+    } catch (error) {
+        console.error('❌ 加载队列模型失败:', error);
+        const tbody = document.getElementById('queueModelsTableBody');
+        if (tbody) {
+            tbody.innerHTML = '<tr><td colspan="8" class="text-center text-danger">加载失败</td></tr>';
+        }
+    }
+}
+
+// 刷新队列模型列表
+function refreshQueueModels() {
+    console.log('🔄 刷新队列模型列表');
+    loadQueueModels();
+}
+
+// 扫描新模型接口
+async function scanNewModels() {
+    try {
+        console.log('🔍 开始扫描新模型接口...');
+        
+        const response = await fetch('/api/queue/models/scan');
+        const data = await response.json();
+        
+        if (data.success && data.new_models && data.new_models.length > 0) {
+            displayNewModels(data.new_models);
+        } else {
+            alert('✅ 没有发现新的模型接口');
+        }
+    } catch (error) {
+        console.error('❌ 扫描新模型失败:', error);
+        alert('❌ 扫描失败: 网络错误');
+    }
+}
+
+// 显示新发现的模型
+function displayNewModels(newModels) {
+    const section = document.getElementById('newModelsSection');
+    const list = document.getElementById('newModelsList');
+    
+    list.innerHTML = newModels.map(model => `
+        <div class="border rounded p-3 mb-2" style="background: rgba(255,255,255,0.1);">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h6 class="mb-1" style="color: white;">
+                        <i class="fas fa-${model.suggested_icon || 'cube'}" style="color: ${model.suggested_color || '#6366f1'};"></i>
+                        ${model.display_name || model.name}
+                    </h6>
+                    <p class="mb-1 text-muted">${model.description}</p>
+                    <small class="text-muted">
+                        <i class="fas fa-folder"></i> ${model.id} 
+                        <span class="ms-2"><i class="fas fa-code"></i> ${model.endpoints_count} 个接口</span>
+                    </small>
+                </div>
+                <div class="col-md-4 text-end">
+                    <button class="btn btn-success btn-sm" onclick="importSingleModel('${model.id}')">
+                        <i class="fas fa-download"></i> 导入
+                    </button>
+                </div>
+            </div>
+        </div>
+    `).join('');
+    
+    section.style.display = 'block';
+    window.discoveredModels = newModels; // 保存到全局变量
+}
+
+// 导入单个模型
+async function importSingleModel(modelId) {
+    const model = window.discoveredModels.find(m => m.id === modelId);
+    if (!model) {
+        alert('❌ 模型数据不存在');
+        return;
+    }
+    
+    try {
+        const response = await fetch('/api/queue/models/import', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ model_id: modelId })
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            alert(`✅ 模型 "${model.display_name}" 导入成功！`);
+            loadQueueModels();
+            // 从显示列表中移除已导入的模型
+            window.discoveredModels = window.discoveredModels.filter(m => m.id !== modelId);
+            if (window.discoveredModels.length === 0) {
+                hideNewModels();
+            } else {
+                displayNewModels(window.discoveredModels);
+            }
+        } else {
+            alert('❌ 导入失败: ' + (result.message || '未知错误'));
+        }
+    } catch (error) {
+        console.error('❌ 导入模型失败:', error);
+        alert('❌ 导入失败: 网络错误');
+    }
+}
+
+// 导入所有新模型
+async function importAllNewModels() {
+    if (!window.discoveredModels || window.discoveredModels.length === 0) {
+        alert('❌ 没有可导入的模型');
+        return;
+    }
+    
+    if (!confirm(`确定要导入所有 ${window.discoveredModels.length} 个新模型吗？`)) {
+        return;
+    }
+    
+    let successCount = 0;
+    let failCount = 0;
+    
+    for (const model of window.discoveredModels) {
+        try {
+            const response = await fetch('/api/queue/models/import', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ model_id: model.id })
+            });
+            
+            const result = await response.json();
+            
+            if (result.success) {
+                successCount++;
+            } else {
+                failCount++;
+                console.error(`导入模型 ${model.id} 失败:`, result.message);
+            }
+        } catch (error) {
+            failCount++;
+            console.error(`导入模型 ${model.id} 失败:`, error);
+        }
+    }
+    
+    alert(`✅ 导入完成！成功: ${successCount} 个，失败: ${failCount} 个`);
+    loadQueueModels();
+    hideNewModels();
+}
+
+// 隐藏新模型区域
+function hideNewModels() {
+    document.getElementById('newModelsSection').style.display = 'none';
+    window.discoveredModels = [];
+}
+
+// 添加队列监控模型（简化版）
+async function addQueueModel() {
+    const form = document.getElementById('addQueueModelForm');
+    const formData = new FormData(form);
+    
+    // 构建简化的模型数据
+    const modelData = {
+        id: formData.get('id'),
+        display_name: formData.get('display_name'),
+        description: formData.get('description'),
+        icon: formData.get('icon'),
+        primary_color: formData.get('primary_color')
+    };
+    
+    try {
+        const response = await fetch('/api/queue/models', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(modelData)
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            alert('✅ 队列监控模型添加成功！');
+            bootstrap.Modal.getInstance(document.getElementById('addQueueModelModal')).hide();
+            form.reset();
+            loadQueueModels();
+        } else {
+            alert('❌ 添加失败: ' + (result.message || '未知错误'));
+        }
+    } catch (error) {
+        console.error('❌ 添加队列模型失败:', error);
+        alert('❌ 添加失败: 网络错误');
+    }
+}
+
+// 删除队列监控模型
+async function deleteQueueModel(modelId) {
+    if (!confirm(`确定要删除模型 "${modelId}" 吗？此操作不可恢复。`)) {
+        return;
+    }
+    
+    try {
+        const response = await fetch(`/api/queue/models/${modelId}`, {
+            method: 'DELETE'
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            alert('✅ 模型删除成功！');
+            loadQueueModels();
+        } else {
+            alert('❌ 删除失败: ' + (result.message || '未知错误'));
+        }
+    } catch (error) {
+        console.error('❌ 删除队列模型失败:', error);
+        alert('❌ 删除失败: 网络错误');
+    }
+}
+</script>
+
+<!-- MaxKB AI 自定义聊天窗口 -->
+<script src="{{ url_for('static', filename='space-effects.js', v=version) }}"></script>
+<script src="{{ url_for('static', filename='theme-switcher.js', v=version) }}"></script>
+<script src="{{ url_for('static', filename='maxkb-chat-custom.js', v=version) }}"></script>
+</body>
+</html>

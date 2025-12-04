@@ -1,0 +1,1533 @@
+/* 宇宙主题样式覆盖 */
+
+/* 宇宙黑色背景 */
+body {
+    background: #000000 !important;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* 深空渐变背景层 */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+    z-index: -2;
+}
+
+/* 星云效果 */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(ellipse at 20% 30%, rgba(120, 50, 150, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 70%, rgba(50, 100, 200, 0.1) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(100, 50, 180, 0.08) 0%, transparent 60%);
+    z-index: -1;
+    animation: nebula-float 20s ease-in-out infinite;
+}
+
+@keyframes nebula-float {
+    0%, 100% { opacity: 0.6; transform: scale(1) rotate(0deg); }
+    50% { opacity: 0.8; transform: scale(1.1) rotate(5deg); }
+}
+
+/* 星星容器 */
+#stars-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* 星星层 */
+.stars-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* 单个星星 */
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 3px rgba(255, 255, 255, 0.8);
+}
+
+/* 星星闪烁动画 */
+@keyframes twinkle {
+    0%, 100% { 
+        opacity: 0.3; 
+        transform: scale(0.8);
+        box-shadow: 0 0 2px rgba(255, 255, 255, 0.5);
+    }
+    50% { 
+        opacity: 1; 
+        transform: scale(1.2);
+        box-shadow: 0 0 8px rgba(255, 255, 255, 1);
+    }
+}
+
+.star-twinkle {
+    animation: twinkle var(--duration) ease-in-out infinite;
+    animation-delay: var(--delay);
+}
+
+/* 彩色星星 */
+.star-colored {
+    animation: twinkle-colored var(--duration) ease-in-out infinite;
+    animation-delay: var(--delay);
+}
+
+@keyframes twinkle-colored {
+    0%, 100% { 
+        opacity: 0.4; 
+        transform: scale(0.8);
+        filter: brightness(0.8);
+    }
+    50% { 
+        opacity: 1; 
+        transform: scale(1.3);
+        filter: brightness(1.5);
+    }
+}
+
+/* 流星 - 方向和拖尾一致 */
+.shooting-star {
+    position: fixed;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.9);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* 流星尾迹 - 与运动方向一致 */
+.shooting-star::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(var(--trail-angle, -45deg));
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5) 50%, rgba(255, 255, 255, 0.9));
+    opacity: 0.8;
+    transform-origin: right center;
+}
+
+/* 流星运动动画 - 带透视变大效果 */
+@keyframes shoot {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0;
+    }
+    5% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--x), var(--y)) scale(2);
+        opacity: 0;
+    }
+}
+
+/* 尾迹长度变化动画 */
+@keyframes trail-extend {
+    0% {
+        width: 40px;
+        opacity: 0.5;
+    }
+    50% {
+        width: 120px;
+        opacity: 1;
+    }
+    100% {
+        width: 80px;
+        opacity: 0.3;
+    }
+}
+
+.shooting-star-active {
+    animation: shoot var(--duration) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.shooting-star-active::before {
+    animation: trail-extend var(--duration) ease-out forwards;
+}
+
+/* 调整模型卡片样式以配合宇宙主题 */
+.model-card {
+    background: rgba(30, 40, 70, 0.3) !important;
+    border: 1px solid rgba(100, 150, 255, 0.3) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5),
+                0 0 20px rgba(100, 150, 255, 0.1) !important;
+}
+
+.model-card:hover {
+    background: rgba(40, 50, 90, 0.4) !important;
+    border-color: rgba(120, 170, 255, 0.5) !important;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6),
+                0 0 30px rgba(120, 170, 255, 0.2) !important;
+}
+
+/* GPU信息卡片 */
+.gpu-card {
+    background: rgba(30, 40, 70, 0.25) !important;
+    border: 1px solid rgba(100, 150, 255, 0.25) !important;
+}
+
+/* 用户组标签 */
+.user-badge {
+    background: linear-gradient(135deg, rgba(80, 120, 200, 0.4), rgba(120, 80, 200, 0.4)) !important;
+    border: 1px solid rgba(150, 150, 255, 0.4) !important;
+    box-shadow: 0 4px 15px rgba(100, 120, 200, 0.3) !important;
+}
+
+/* 分类标题 */
+.category-header h3 {
+    color: #B8D4FF !important;
+    text-shadow: 0 0 10px rgba(120, 170, 255, 0.5),
+                 0 2px 4px rgba(0, 0, 0, 0.5) !important;
+}
+
+.category-icon {
+    color: #90C8FF !important;
+    text-shadow: 0 0 15px rgba(120, 170, 255, 0.6) !important;
+}
+
+/* 标题样式 */
+.header h1 {
+    color: #E8F4FF !important;
+    text-shadow: 0 0 20px rgba(120, 170, 255, 0.6),
+                 0 2px 10px rgba(0, 0, 0, 0.8) !important;
+}
+
+.header p {
+    color: #B8D4FF !important;
+    text-shadow: 0 0 10px rgba(100, 150, 255, 0.4) !important;
+}
+
+/* 模型名称 */
+.model-name {
+    color: #D0E8FF !important;
+    text-shadow: 0 0 8px rgba(120, 170, 255, 0.4) !important;
+}
+
+/* 模型描述 */
+.model-description {
+    color: #A8C8E8 !important;
+}
+
+/* 按钮发光效果 */
+.btn {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3),
+                0 0 10px rgba(100, 150, 255, 0.2) !important;
+}
+
+.btn:hover {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4),
+                0 0 20px rgba(120, 170, 255, 0.4) !important;
+}
+
+/* 搜索框调整 */
+.search-box {
+    background: rgba(30, 40, 70, 0.4) !important;
+    border: 1px solid rgba(100, 150, 255, 0.4) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5),
+                0 0 20px rgba(100, 150, 255, 0.2) !important;
+}
+
+.search-box:hover {
+    background: rgba(40, 50, 90, 0.5) !important;
+    border-color: rgba(120, 170, 255, 0.5) !important;
+}
+
+/* 搜索历史下拉框 */
+.search-history-dropdown {
+    background: rgba(30, 40, 70, 0.5) !important;
+    border: 1px solid rgba(100, 150, 255, 0.5) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6) !important;
+    backdrop-filter: blur(20px) !important;
+}
+
+.search-history-item {
+    background: rgba(50, 70, 110, 0.4) !important;
+    border: 1px solid rgba(120, 150, 255, 0.3) !important;
+}
+
+.search-history-item:hover {
+    background: rgba(70, 90, 140, 0.5) !important;
+    border-color: rgba(140, 170, 255, 0.4) !important;
+}
+
+/* 进度条 */
+/* 进度条 - 半透明 */
+.progress {
+    background: rgba(20, 30, 50, 0.4) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border: 1px solid rgba(100, 150, 255, 0.2) !important;
+}
+/* 进度条 - 半透明 */
+.progress {
+    background: rgba(20, 30, 50, 0.4) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border: 1px solid rgba(100, 150, 255, 0.2) !important;
+}
+/* 进度条 - 半透明 */
+.progress {
+    background: rgba(20, 30, 50, 0.4) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border: 1px solid rgba(100, 150, 255, 0.2) !important;
+}
+
+/* 卡片内容区域 */
+.card {
+    background: rgba(30, 40, 70, 0.3) !important;
+    border-color: rgba(100, 150, 255, 0.3) !important;
+}
+
+.card-header {
+    background: linear-gradient(135deg, rgba(80, 120, 200, 0.4), rgba(120, 80, 200, 0.4)) !important;
+    border-bottom: 1px solid rgba(100, 150, 255, 0.3) !important;
+}
+
+/* 粒子画布隐藏（用星星代替） */
+.particle-canvas {
+    display: none !important;
+}
+
+/* ========== 滚动条样式 - 宇宙主题半透明磨砂 ========== */
+
+/* 通用滚动条 */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(15, 20, 40, 0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, 
+        rgba(100, 140, 220, 0.5) 0%, 
+        rgba(80, 120, 200, 0.5) 50%,
+        rgba(120, 100, 220, 0.5) 100%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 10px;
+    border: 2px solid rgba(100, 150, 255, 0.2);
+    box-shadow: 0 0 10px rgba(100, 140, 220, 0.3);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, 
+        rgba(120, 160, 240, 0.7) 0%, 
+        rgba(100, 140, 220, 0.7) 50%,
+        rgba(140, 120, 240, 0.7) 100%);
+    box-shadow: 0 0 15px rgba(120, 160, 240, 0.5);
+}
+
+/* 模型卡片滚动条 */
+.model-card::-webkit-scrollbar {
+    width: 8px;
+}
+
+.model-card::-webkit-scrollbar-track {
+    background: rgba(20, 30, 60, 0.25);
+    backdrop-filter: blur(8px);
+    border-radius: 10px;
+    margin: 10px 0;
+}
+
+.model-card::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, 
+        rgba(80, 150, 255, 0.4) 0%, 
+        rgba(100, 120, 220, 0.4) 100%);
+    backdrop-filter: blur(8px);
+    border-radius: 10px;
+    border: 2px solid rgba(80, 150, 255, 0.2);
+    box-shadow: 0 0 8px rgba(80, 150, 255, 0.3);
+}
+
+.model-card::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, 
+        rgba(100, 170, 255, 0.6) 0%, 
+        rgba(120, 140, 240, 0.6) 100%);
+    box-shadow: 0 0 12px rgba(100, 170, 255, 0.5);
+}
+
+/* 使用说明区域滚动条 */
+.usage-guide-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.usage-guide-content::-webkit-scrollbar-track {
+    background: rgba(20, 30, 60, 0.2);
+    backdrop-filter: blur(8px);
+    border-radius: 10px;
+    margin: 10px 0;
+}
+
+.usage-guide-content::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, 
+        rgba(102, 126, 234, 0.5) 0%, 
+        rgba(118, 75, 162, 0.5) 100%);
+    backdrop-filter: blur(8px);
+    border-radius: 10px;
+    border: 2px solid rgba(102, 126, 234, 0.2);
+    box-shadow: 0 0 8px rgba(102, 126, 234, 0.3);
+}
+
+.usage-guide-content::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, 
+        rgba(120, 146, 254, 0.7) 0%, 
+        rgba(138, 95, 182, 0.7) 100%);
+    box-shadow: 0 0 12px rgba(120, 146, 254, 0.5);
+}
+
+/* 搜索历史下拉框滚动条 */
+.search-history-dropdown::-webkit-scrollbar {
+    width: 6px;
+}
+
+.search-history-dropdown::-webkit-scrollbar-track {
+    background: rgba(30, 40, 80, 0.2);
+    backdrop-filter: blur(8px);
+    border-radius: 10px;
+}
+
+.search-history-dropdown::-webkit-scrollbar-thumb {
+    background: rgba(100, 150, 255, 0.4);
+    backdrop-filter: blur(8px);
+    border-radius: 10px;
+    box-shadow: 0 0 6px rgba(100, 150, 255, 0.3);
+}
+
+.search-history-dropdown::-webkit-scrollbar-thumb:hover {
+    background: rgba(120, 170, 255, 0.6);
+    box-shadow: 0 0 10px rgba(120, 170, 255, 0.5);
+}
+
+/* 文本颜色通用调整 */
+.text-white {
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* 徽章样式 */
+.badge {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* GPU状态徽章 */
+.gpu-status-badge {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* ========== 按钮不同颜色磨砂质感（适配星空背景）========== */
+
+/* 打开网页按钮 - 金橙色（温暖） */
+.btn-warning-action {
+    background: rgba(255, 160, 50, 0.25) !important;
+    backdrop-filter: blur(15px) !important;
+    -webkit-backdrop-filter: blur(15px) !important;
+    border: 1px solid rgba(255, 180, 80, 0.4) !important;
+    color: #FFD4A3 !important;
+    font-weight: 600 !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.btn-warning-action:hover {
+    background: rgba(255, 170, 60, 0.35) !important;
+    border-color: rgba(255, 190, 90, 0.5) !important;
+    color: #FFE4C4 !important;
+    box-shadow: 0 6px 20px rgba(255, 160, 50, 0.3),
+                0 0 25px rgba(255, 160, 50, 0.25) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* 启动服务按钮 - 青绿色（生机） */
+.btn-success-action {
+    background: rgba(50, 200, 150, 0.25) !important;
+    backdrop-filter: blur(15px) !important;
+    -webkit-backdrop-filter: blur(15px) !important;
+    border: 1px solid rgba(70, 220, 170, 0.4) !important;
+    color: #A0F0D0 !important;
+    font-weight: 600 !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.btn-success-action:hover {
+    background: rgba(60, 210, 160, 0.35) !important;
+    border-color: rgba(80, 230, 180, 0.5) !important;
+    color: #C0FFE8 !important;
+    box-shadow: 0 6px 20px rgba(50, 200, 150, 0.3),
+                0 0 25px rgba(50, 200, 150, 0.25) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* 停止服务按钮 - 玫瑰红（警示） */
+.btn-danger-action {
+    background: rgba(220, 80, 120, 0.25) !important;
+    backdrop-filter: blur(15px) !important;
+    -webkit-backdrop-filter: blur(15px) !important;
+    border: 1px solid rgba(240, 100, 140, 0.4) !important;
+    color: #FFB0D0 !important;
+    font-weight: 600 !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.btn-danger-action:hover {
+    background: rgba(230, 90, 130, 0.35) !important;
+    border-color: rgba(250, 110, 150, 0.5) !important;
+    color: #FFC8E0 !important;
+    box-shadow: 0 6px 20px rgba(220, 80, 120, 0.3),
+                0 0 25px rgba(220, 80, 120, 0.25) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* 访问API按钮 - 天蓝色（科技） */
+.btn-info-action {
+    background: rgba(80, 180, 255, 0.25) !important;
+    backdrop-filter: blur(15px) !important;
+    -webkit-backdrop-filter: blur(15px) !important;
+    border: 1px solid rgba(100, 200, 255, 0.4) !important;
+    color: #B0D8FF !important;
+    font-weight: 600 !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.btn-info-action:hover {
+    background: rgba(90, 190, 255, 0.35) !important;
+    border-color: rgba(110, 210, 255, 0.5) !important;
+    color: #D0ECFF !important;
+    box-shadow: 0 6px 20px rgba(80, 180, 255, 0.3),
+                0 0 25px rgba(80, 180, 255, 0.25) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* 使用说明按钮 - 紫色（神秘） */
+.btn-secondary-action {
+    background: rgba(150, 100, 200, 0.25) !important;
+    backdrop-filter: blur(15px) !important;
+    -webkit-backdrop-filter: blur(15px) !important;
+    border: 1px solid rgba(170, 120, 220, 0.4) !important;
+    color: #D0B0FF !important;
+    font-weight: 600 !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.btn-secondary-action:hover {
+    background: rgba(160, 110, 210, 0.35) !important;
+    border-color: rgba(180, 130, 230, 0.5) !important;
+    color: #E8D0FF !important;
+    box-shadow: 0 6px 20px rgba(150, 100, 200, 0.3),
+                0 0 25px rgba(150, 100, 200, 0.25) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* 通用按钮样式增强 */
+.btn {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+/* 按钮点击涟漪效果 */
+.btn::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    width: 0 !important;
+    height: 0 !important;
+    border-radius: 50% !important;
+    background: rgba(255, 255, 255, 0.15) !important;
+    transform: translate(-50%, -50%) !important;
+    transition: width 0.6s, height 0.6s !important;
+}
+
+.btn:active::before {
+    width: 300px !important;
+    height: 300px !important;
+}
+
+/* 激活/点击效果 */
+.btn-warning-action:active,
+.btn-success-action:active,
+.btn-danger-action:active,
+.btn-info-action:active,
+.btn-secondary-action:active {
+    transform: translateY(0) !important;
+}
+
+/* 禁用按钮样式 */
+.btn:disabled,
+.btn.disabled {
+    background: rgba(35, 40, 50, 0.2) !important;
+    backdrop-filter: blur(10px) !important;
+    border: 1px solid rgba(65, 70, 80, 0.3) !important;
+    color: rgba(100, 110, 120, 0.5) !important;
+    cursor: not-allowed !important;
+    box-shadow: none !important;
+}
+
+/* 头部按钮（使用说明、管理员登录）样式优化 */
+.btn-outline-light {
+    background: rgba(255, 255, 255, 0.15) !important;
+    backdrop-filter: blur(15px) !important;
+    -webkit-backdrop-filter: blur(15px) !important;
+    border: 2px solid rgba(255, 255, 255, 0.4) !important;
+    color: #E8F4FF !important;
+    font-weight: 600 !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5) !important;
+}
+
+.btn-outline-light:hover {
+    background: rgba(255, 255, 255, 0.25) !important;
+    border-color: rgba(255, 255, 255, 0.6) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 6px 20px rgba(255, 255, 255, 0.2),
+                0 0 30px rgba(120, 170, 255, 0.3) !important;
+}
+
+/* 徽章磨砂效果 */
+.badge {
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+}
+
+.badge.bg-success {
+    background: rgba(40, 167, 69, 0.4) !important;
+    border: 1px solid rgba(40, 167, 69, 0.6) !important;
+}
+
+.badge.bg-danger {
+    background: rgba(220, 53, 69, 0.4) !important;
+    border: 1px solid rgba(220, 53, 69, 0.6) !important;
+}
+
+.badge.bg-warning {
+    background: rgba(255, 193, 7, 0.4) !important;
+    border: 1px solid rgba(255, 193, 7, 0.6) !important;
+    color: #000 !important;
+}
+
+.badge.bg-info {
+    background: rgba(23, 162, 184, 0.4) !important;
+    border: 1px solid rgba(23, 162, 184, 0.6) !important;
+}
+
+/* ========== 登录界面和管理员界面样式（半透明磨砂）========== */
+
+/* 登录表单容器 */
+.login-container,
+.admin-container {
+    background: rgba(30, 40, 70, 0.35) !important;
+    backdrop-filter: blur(25px) !important;
+    -webkit-backdrop-filter: blur(25px) !important;
+    border: 1px solid rgba(100, 150, 255, 0.35) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5),
+                0 0 20px rgba(100, 150, 255, 0.15) !important;
+}
+
+/* 表单控件 - 半透明磨砂 */
+.form-control {
+    background: rgba(40, 50, 80, 0.35) !important;
+    backdrop-filter: blur(15px) !important;
+    -webkit-backdrop-filter: blur(15px) !important;
+    border: 1px solid rgba(100, 150, 255, 0.3) !important;
+    color: #D0E8FF !important;
+}
+
+.form-control:focus {
+    background: rgba(50, 60, 90, 0.45) !important;
+    border-color: rgba(120, 170, 255, 0.5) !important;
+    box-shadow: 0 0 15px rgba(120, 170, 255, 0.35) !important;
+    color: #E8F4FF !important;
+}
+
+.form-control::placeholder {
+    color: rgba(176, 196, 222, 0.5) !important;
+}
+
+/* 表单标签 */
+.form-label {
+    color: #B8D4FF !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* 按钮 - 登录/提交 */
+.btn-primary {
+    background: rgba(80, 120, 200, 0.35) !important;
+    backdrop-filter: blur(15px) !important;
+    -webkit-backdrop-filter: blur(15px) !important;
+    border: 1px solid rgba(100, 150, 255, 0.45) !important;
+    color: #D0E8FF !important;
+}
+
+.btn-primary:hover {
+    background: rgba(100, 140, 220, 0.45) !important;
+    border-color: rgba(120, 170, 255, 0.6) !important;
+    box-shadow: 0 6px 20px rgba(100, 140, 220, 0.4) !important;
+}
+
+/* 按钮组 - 管理员界面 */
+.btn-group .btn {
+    background: rgba(60, 80, 120, 0.3) !important;
+    backdrop-filter: blur(15px) !important;
+    border: 1px solid rgba(100, 130, 180, 0.4) !important;
+}
+
+/* 模态框 - 半透明 */
+.modal-content {
+    background: rgba(30, 40, 70, 0.9) !important;
+    backdrop-filter: blur(25px) !important;
+    -webkit-backdrop-filter: blur(25px) !important;
+    border: 1px solid rgba(100, 150, 255, 0.35) !important;
+}
+
+.modal-header {
+    background: linear-gradient(135deg, rgba(80, 120, 200, 0.45), rgba(120, 80, 200, 0.45)) !important;
+    backdrop-filter: blur(15px) !important;
+    border-bottom: 1px solid rgba(100, 150, 255, 0.3) !important;
+}
+
+.modal-body {
+    color: #B8D4FF !important;
+}
+
+.modal-footer {
+    background: rgba(40, 50, 80, 0.3) !important;
+    backdrop-filter: blur(15px) !important;
+    border-top: 1px solid rgba(100, 150, 255, 0.3) !important;
+}
+
+/* 表格 - 半透明 */
+.table {
+    color: #B8D4FF !important;
+    background: transparent !important;
+}
+
+.table thead th {
+    background: rgba(50, 70, 110, 0.35) !important;
+    backdrop-filter: blur(10px) !important;
+    border-color: rgba(100, 150, 255, 0.3) !important;
+}
+
+.table tbody td {
+    background: rgba(40, 55, 90, 0.15) !important;
+    backdrop-filter: blur(8px) !important;
+    border-color: rgba(100, 150, 255, 0.2) !important;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background: rgba(40, 55, 90, 0.25) !important;
+}
+
+.table-hover tbody tr:hover {
+    background: rgba(60, 80, 120, 0.35) !important;
+    backdrop-filter: blur(10px) !important;
+}
+
+/* 输入组 */
+.input-group-text {
+    background: rgba(50, 70, 110, 0.35) !important;
+    backdrop-filter: blur(15px) !important;
+    border: 1px solid rgba(100, 150, 255, 0.3) !important;
+    color: #B8D4FF !important;
+}
+
+/* 警告提示 - 半透明 */
+.alert {
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border-width: 1px !important;
+}
+
+.alert-success {
+    background: rgba(40, 167, 69, 0.25) !important;
+    border-color: rgba(40, 167, 69, 0.5) !important;
+    color: #C8E6C9 !important;
+}
+
+.alert-danger {
+    background: rgba(220, 53, 69, 0.25) !important;
+    border-color: rgba(220, 53, 69, 0.5) !important;
+    color: #FFCDD2 !important;
+}
+
+.alert-warning {
+    background: rgba(255, 193, 7, 0.25) !important;
+    border-color: rgba(255, 193, 7, 0.5) !important;
+    color: #FFF59D !important;
+}
+
+.alert-info {
+    background: rgba(23, 162, 184, 0.25) !important;
+    border-color: rgba(23, 162, 184, 0.5) !important;
+    color: #B3E5FC !important;
+}
+
+/* 面板和容器 - 所有背景半透明 */
+.panel,
+.container-fluid,
+.row > div[class*="col-"] > .card {
+    background: rgba(30, 40, 70, 0.25) !important;
+    backdrop-filter: blur(15px) !important;
+}
+
+/* 导航栏 - 半透明 */
+.navbar {
+    background: rgba(25, 35, 60, 0.4) !important;
+    backdrop-filter: blur(20px) !important;
+    border-bottom: 1px solid rgba(100, 150, 255, 0.25) !important;
+}
+
+/* 侧边栏 - 半透明 */
+.sidebar {
+    background: rgba(30, 40, 70, 0.35) !important;
+    backdrop-filter: blur(20px) !important;
+    border-right: 1px solid rgba(100, 150, 255, 0.25) !important;
+}
+
+/* 页脚 - 半透明 */
+.footer {
+    background: rgba(25, 35, 60, 0.3) !important;
+    backdrop-filter: blur(15px) !important;
+    border-top: 1px solid rgba(100, 150, 255, 0.25) !important;
+}
+
+/* 面包屑导航 - 半透明 */
+.breadcrumb {
+    background: rgba(40, 50, 80, 0.25) !important;
+    backdrop-filter: blur(10px) !important;
+}
+
+/* 分页器 - 半透明 */
+.pagination .page-link {
+    background: rgba(50, 70, 110, 0.3) !important;
+    backdrop-filter: blur(10px) !important;
+    border-color: rgba(100, 150, 255, 0.3) !important;
+    color: #B8D4FF !important;
+}
+
+.pagination .page-link:hover {
+    background: rgba(70, 90, 130, 0.4) !important;
+    border-color: rgba(120, 170, 255, 0.4) !important;
+}
+
+/* 下拉菜单 - 半透明 */
+.dropdown-menu {
+    background: rgba(30, 40, 70, 0.9) !important;
+    backdrop-filter: blur(20px) !important;
+    border: 1px solid rgba(100, 150, 255, 0.35) !important;
+}
+
+.dropdown-item {
+    color: #B8D4FF !important;
+}
+
+.dropdown-item:hover {
+    background: rgba(60, 80, 120, 0.4) !important;
+}
+
+/* 工具提示 - 半透明 */
+.tooltip-inner {
+    background: rgba(40, 50, 80, 0.9) !important;
+    backdrop-filter: blur(15px) !important;
+}
+
+/* 弹出框 - 半透明 */
+.popover {
+    background: rgba(30, 40, 70, 0.9) !important;
+    backdrop-filter: blur(20px) !important;
+    border: 1px solid rgba(100, 150, 255, 0.35) !important;
+}
+
+.popover-body {
+    color: #B8D4FF !important;
+}
+
+/* ========== 进度条半透明增强样式 ========== */
+
+/* 所有进度条基础样式 */
+.progress {
+    background: rgba(20, 30, 50, 0.4) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border: 1px solid rgba(100, 150, 255, 0.25) !important;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* 进度条内部填充 */
+.progress-bar {
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.2) !important;
+}
+
+/* 成功进度条 - 半透明绿色 */
+.progress-bar.bg-success,
+.bg-success {
+    background: linear-gradient(90deg, 
+        rgba(40, 167, 69, 0.6) 0%, 
+        rgba(32, 201, 151, 0.6) 100%) !important;
+}
+
+/* 危险进度条 - 半透明红色 */
+.progress-bar.bg-danger,
+.bg-danger.progress-bar {
+    background: linear-gradient(90deg, 
+        rgba(220, 53, 69, 0.6) 0%, 
+        rgba(231, 76, 60, 0.6) 100%) !important;
+}
+
+/* 警告进度条 - 半透明黄色 */
+.progress-bar.bg-warning,
+.bg-warning.progress-bar {
+    background: linear-gradient(90deg, 
+        rgba(255, 193, 7, 0.6) 0%, 
+        rgba(255, 152, 0, 0.6) 100%) !important;
+}
+
+/* 信息进度条 - 半透明蓝色 */
+.progress-bar.bg-info,
+.bg-info.progress-bar {
+    background: linear-gradient(90deg, 
+        rgba(23, 162, 184, 0.6) 0%, 
+        rgba(111, 66, 193, 0.6) 100%) !important;
+}
+
+/* GPU使用进度条特殊样式 */
+.usage-fill,
+.memory-fill {
+    background: linear-gradient(90deg, 
+        rgba(23, 162, 184, 0.7) 0%, 
+        rgba(102, 126, 234, 0.7) 50%,
+        rgba(118, 75, 162, 0.7) 100%) !important;
+    backdrop-filter: blur(8px) !important;
+    box-shadow: 0 0 10px rgba(102, 126, 234, 0.4) !important;
+}
+
+/* 使用率条 */
+.usage-bar {
+    background: rgba(0, 0, 0, 0.3) !important;
+    backdrop-filter: blur(8px) !important;
+    border: 1px solid rgba(100, 150, 255, 0.2) !important;
+}
+
+/* 内存条 */
+.memory-bar {
+    background: rgba(233, 236, 239, 0.15) !important;
+    backdrop-filter: blur(8px) !important;
+    border: 1px solid rgba(100, 150, 255, 0.2) !important;
+}
+
+/* ========== 所有滚动条统一半透明样式 ========== */
+
+/* 通用滚动条增强 */
+::-webkit-scrollbar {
+    width: 10px !important;
+    height: 10px !important;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(15, 20, 40, 0.25) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border-radius: 10px !important;
+    border: 1px solid rgba(100, 150, 255, 0.15) !important;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, 
+        rgba(100, 140, 220, 0.45) 0%, 
+        rgba(80, 120, 200, 0.45) 50%,
+        rgba(120, 100, 220, 0.45) 100%) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border-radius: 10px !important;
+    border: 2px solid rgba(100, 150, 255, 0.25) !important;
+    box-shadow: 0 0 12px rgba(100, 140, 220, 0.35),
+                inset 0 0 5px rgba(255, 255, 255, 0.1) !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, 
+        rgba(120, 160, 240, 0.65) 0%, 
+        rgba(100, 140, 220, 0.65) 50%,
+        rgba(140, 120, 240, 0.65) 100%) !important;
+    box-shadow: 0 0 18px rgba(120, 160, 240, 0.5),
+                inset 0 0 8px rgba(255, 255, 255, 0.15) !important;
+}
+
+/* 模型卡片滚动条增强 */
+.model-card::-webkit-scrollbar {
+    width: 8px !important;
+}
+
+.model-card::-webkit-scrollbar-track {
+    background: rgba(20, 30, 60, 0.2) !important;
+    backdrop-filter: blur(10px) !important;
+    border-radius: 10px !important;
+    margin: 10px 0 !important;
+    border: 1px solid rgba(80, 150, 255, 0.15) !important;
+}
+
+.model-card::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, 
+        rgba(80, 150, 255, 0.4) 0%, 
+        rgba(100, 120, 220, 0.4) 100%) !important;
+    backdrop-filter: blur(10px) !important;
+    border-radius: 10px !important;
+    border: 2px solid rgba(80, 150, 255, 0.25) !important;
+    box-shadow: 0 0 10px rgba(80, 150, 255, 0.35),
+                inset 0 0 4px rgba(255, 255, 255, 0.1) !important;
+}
+
+.model-card::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, 
+        rgba(100, 170, 255, 0.6) 0%, 
+        rgba(120, 140, 240, 0.6) 100%) !important;
+    box-shadow: 0 0 15px rgba(100, 170, 255, 0.5),
+                inset 0 0 6px rgba(255, 255, 255, 0.15) !important;
+}
+
+/* 使用说明区域滚动条增强 */
+.usage-guide-content::-webkit-scrollbar {
+    width: 8px !important;
+}
+
+.usage-guide-content::-webkit-scrollbar-track {
+    background: rgba(20, 30, 60, 0.18) !important;
+    backdrop-filter: blur(10px) !important;
+    border-radius: 10px !important;
+    margin: 10px 0 !important;
+    border: 1px solid rgba(102, 126, 234, 0.15) !important;
+}
+
+.usage-guide-content::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, 
+        rgba(102, 126, 234, 0.45) 0%, 
+        rgba(118, 75, 162, 0.45) 100%) !important;
+    backdrop-filter: blur(10px) !important;
+    border-radius: 10px !important;
+    border: 2px solid rgba(102, 126, 234, 0.25) !important;
+    box-shadow: 0 0 10px rgba(102, 126, 234, 0.35),
+                inset 0 0 4px rgba(255, 255, 255, 0.1) !important;
+}
+
+.usage-guide-content::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, 
+        rgba(120, 146, 254, 0.65) 0%, 
+        rgba(138, 95, 182, 0.65) 100%) !important;
+    box-shadow: 0 0 15px rgba(120, 146, 254, 0.5),
+                inset 0 0 6px rgba(255, 255, 255, 0.15) !important;
+}
+
+/* 搜索历史下拉框滚动条增强 */
+.search-history-dropdown::-webkit-scrollbar {
+    width: 6px !important;
+}
+
+.search-history-dropdown::-webkit-scrollbar-track {
+    background: rgba(30, 40, 80, 0.18) !important;
+    backdrop-filter: blur(10px) !important;
+    border-radius: 10px !important;
+    border: 1px solid rgba(100, 150, 255, 0.15) !important;
+}
+
+.search-history-dropdown::-webkit-scrollbar-thumb {
+    background: rgba(100, 150, 255, 0.35) !important;
+    backdrop-filter: blur(10px) !important;
+    border-radius: 10px !important;
+    box-shadow: 0 0 8px rgba(100, 150, 255, 0.35),
+                inset 0 0 3px rgba(255, 255, 255, 0.1) !important;
+}
+
+.search-history-dropdown::-webkit-scrollbar-thumb:hover {
+    background: rgba(120, 170, 255, 0.55) !important;
+    box-shadow: 0 0 12px rgba(120, 170, 255, 0.5),
+                inset 0 0 5px rgba(255, 255, 255, 0.15) !important;
+}
+
+/* 表格滚动条 */
+.table-responsive::-webkit-scrollbar {
+    height: 8px !important;
+}
+
+.table-responsive::-webkit-scrollbar-track {
+    background: rgba(20, 30, 60, 0.2) !important;
+    backdrop-filter: blur(10px) !important;
+    border-radius: 10px !important;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+    background: linear-gradient(90deg, 
+        rgba(80, 150, 255, 0.4) 0%, 
+        rgba(100, 120, 220, 0.4) 100%) !important;
+    backdrop-filter: blur(10px) !important;
+    border-radius: 10px !important;
+    box-shadow: 0 0 8px rgba(80, 150, 255, 0.3) !important;
+}
+
+/* 文本域滚动条 */
+textarea::-webkit-scrollbar {
+    width: 8px !important;
+}
+
+textarea::-webkit-scrollbar-track {
+    background: rgba(20, 30, 60, 0.2) !important;
+    backdrop-filter: blur(8px) !important;
+    border-radius: 8px !important;
+}
+
+textarea::-webkit-scrollbar-thumb {
+    background: rgba(100, 140, 220, 0.4) !important;
+    backdrop-filter: blur(8px) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 0 6px rgba(100, 140, 220, 0.3) !important;
+}
+
+/* 代码块滚动条 */
+pre::-webkit-scrollbar,
+code::-webkit-scrollbar {
+    width: 8px !important;
+    height: 8px !important;
+}
+
+pre::-webkit-scrollbar-track,
+code::-webkit-scrollbar-track {
+    background: rgba(15, 20, 40, 0.25) !important;
+    backdrop-filter: blur(8px) !important;
+    border-radius: 8px !important;
+}
+
+pre::-webkit-scrollbar-thumb,
+code::-webkit-scrollbar-thumb {
+    background: rgba(80, 120, 200, 0.4) !important;
+    backdrop-filter: blur(8px) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 0 6px rgba(80, 120, 200, 0.3) !important;
+}
+
+/* 模态框内容滚动条 */
+.modal-body::-webkit-scrollbar {
+    width: 8px !important;
+}
+
+.modal-body::-webkit-scrollbar-track {
+    background: rgba(20, 30, 60, 0.2) !important;
+    backdrop-filter: blur(10px) !important;
+    border-radius: 10px !important;
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, 
+        rgba(100, 140, 220, 0.45) 0%, 
+        rgba(120, 100, 220, 0.45) 100%) !important;
+    backdrop-filter: blur(10px) !important;
+    border-radius: 10px !important;
+    box-shadow: 0 0 8px rgba(100, 140, 220, 0.35) !important;
+}
+
+/* 下拉选择框滚动条 */
+.dropdown-menu::-webkit-scrollbar,
+select::-webkit-scrollbar {
+    width: 6px !important;
+}
+
+.dropdown-menu::-webkit-scrollbar-track,
+select::-webkit-scrollbar-track {
+    background: rgba(20, 30, 60, 0.2) !important;
+    backdrop-filter: blur(8px) !important;
+    border-radius: 8px !important;
+}
+
+.dropdown-menu::-webkit-scrollbar-thumb,
+select::-webkit-scrollbar-thumb {
+    background: rgba(100, 140, 220, 0.4) !important;
+    backdrop-filter: blur(8px) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 0 6px rgba(100, 140, 220, 0.3) !important;
+}
+
+/* 侧边栏滚动条 */
+.sidebar::-webkit-scrollbar,
+.offcanvas-body::-webkit-scrollbar {
+    width: 8px !important;
+}
+
+.sidebar::-webkit-scrollbar-track,
+.offcanvas-body::-webkit-scrollbar-track {
+    background: rgba(20, 30, 60, 0.2) !important;
+    backdrop-filter: blur(10px) !important;
+    border-radius: 10px !important;
+}
+
+.sidebar::-webkit-scrollbar-thumb,
+.offcanvas-body::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, 
+        rgba(80, 120, 200, 0.45) 0%, 
+        rgba(100, 100, 200, 0.45) 100%) !important;
+    backdrop-filter: blur(10px) !important;
+    border-radius: 10px !important;
+    box-shadow: 0 0 8px rgba(80, 120, 200, 0.35) !important;
+}
+
+/* ========== 主题切换按钮样式 ========== */
+
+
+/* ========== 主题切换按钮样式（左上角）========== */
+
+.theme-switcher {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 9999;
+    display: block !important;
+    opacity: 1 !important;
+}
+
+.theme-btn {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: rgba(60, 80, 120, 0.4) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border: 2px solid rgba(120, 150, 200, 0.5) !important;
+    color: #E8F4FF !important;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4),
+                0 0 25px rgba(100, 150, 255, 0.3);
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+}
+
+.theme-btn:hover {
+    background: rgba(80, 100, 140, 0.5) !important;
+    border-color: rgba(140, 170, 220, 0.6) !important;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.5),
+                0 0 35px rgba(120, 170, 255, 0.45);
+    transform: translateY(-3px) scale(1.05) rotate(15deg);
+}
+
+.theme-btn:active {
+    transform: translateY(0) scale(0.98) rotate(0deg);
+}
+
+.theme-btn i {
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+.theme-btn:hover i {
+    transform: scale(1.15);
+}
+
+/* 按钮点击涟漪效果 */
+.theme-btn::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+    pointer-events: none;
+}
+
+.theme-btn:active::before {
+    width: 65px;
+    height: 65px;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .theme-switcher {
+        top: 15px;
+        left: 15px;
+    }
+    
+    .theme-btn {
+        width: 48px;
+        height: 48px;
+        font-size: 1.1rem;
+    }
+}
+
+/* ===== 原始主题下的按钮样式 ===== */
+/* 确保在原始主题下按钮完全可见 */
+body:not(.space-theme) .theme-switcher {
+    display: block !important;
+    opacity: 1 !important;
+    z-index: 9999 !important;
+}
+
+body:not(.space-theme) .theme-btn {
+    background: rgba(255, 255, 255, 0.25) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border: 2px solid rgba(255, 255, 255, 0.5) !important;
+    color: white !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3),
+                0 0 20px rgba(255, 255, 255, 0.2) !important;
+}
+
+body:not(.space-theme) .theme-btn:hover {
+    background: rgba(255, 255, 255, 0.35) !important;
+    border-color: rgba(255, 255, 255, 0.7) !important;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.4),
+                0 0 30px rgba(255, 255, 255, 0.3) !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        width: 45px;
+        height: 45px;
+        font-size: 1rem;
+    }
+}
+
+/* 当不是宇宙主题时隐藏某些元素 */
+body:not(.space-theme) #stars-container {
+    display: none !important;
+}
+
+body:not(.space-theme) .shooting-star {
+    display: none !important;
+}
+
+/* 原始主题按钮样式优化 */
+body:not(.space-theme) .theme-btn {
+    background: rgba(255, 255, 255, 0.2) !important;
+    border-color: rgba(255, 255, 255, 0.4) !important;
+    color: white !important;
+}
+
+body:not(.space-theme) .theme-btn:hover {
+    background: rgba(255, 255, 255, 0.3) !important;
+    border-color: rgba(255, 255, 255, 0.6) !important;
+    box-shadow: 0 6px 20px rgba(255, 255, 255, 0.3),
+                0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+/* ========== 主题切换按钮样式增强（左上角，两种主题都可见）========== */
+
+.theme-switcher {
+    position: fixed !important;
+    top: 20px !important;
+    left: 20px !important;
+    z-index: 9999 !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.theme-btn {
+    width: 55px !important;
+    height: 55px !important;
+    border-radius: 50% !important;
+    background: rgba(60, 80, 120, 0.4) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border: 2px solid rgba(120, 150, 200, 0.5) !important;
+    color: #E8F4FF !important;
+    font-size: 1.3rem !important;
+    cursor: pointer !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4),
+                0 0 25px rgba(100, 150, 255, 0.3) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    outline: none !important;
+}
+
+.theme-btn:hover {
+    background: rgba(80, 100, 140, 0.5) !important;
+    border-color: rgba(140, 170, 220, 0.6) !important;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.5),
+                0 0 35px rgba(120, 170, 255, 0.45) !important;
+    transform: translateY(-3px) scale(1.05) rotate(15deg) !important;
+}
+
+.theme-btn:active {
+    transform: translateY(0) scale(0.98) rotate(0deg) !important;
+}
+
+.theme-btn i {
+    transition: all 0.3s ease !important;
+    pointer-events: none !important;
+}
+
+.theme-btn:hover i {
+    transform: scale(1.15) !important;
+}
+
+/* 按钮点击涟漪效果 */
+.theme-btn::before {
+    content: "" !important;
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    width: 0 !important;
+    height: 0 !important;
+    border-radius: 50% !important;
+    background: rgba(255, 255, 255, 0.25) !important;
+    transform: translate(-50%, -50%) !important;
+    transition: width 0.6s, height 0.6s !important;
+    pointer-events: none !important;
+}
+
+.theme-btn:active::before {
+    width: 65px !important;
+    height: 65px !important;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .theme-switcher {
+        top: 15px !important;
+        left: 15px !important;
+    }
+    
+    .theme-btn {
+        width: 48px !important;
+        height: 48px !important;
+        font-size: 1.1rem !important;
+    }
+}
+
+/* ===== 原始主题下的按钮样式（确保完全可见）===== */
+body:not(.space-theme) .theme-switcher {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    z-index: 9999 !important;
+}
+
+body:not(.space-theme) .theme-btn {
+    background: rgba(255, 255, 255, 0.3) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border: 2px solid rgba(255, 255, 255, 0.6) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3),
+                0 0 20px rgba(255, 255, 255, 0.25) !important;
+}
+
+body:not(.space-theme) .theme-btn:hover {
+    background: rgba(255, 255, 255, 0.4) !important;
+    border-color: rgba(255, 255, 255, 0.8) !important;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.4),
+                0 0 30px rgba(255, 255, 255, 0.35) !important;
+}
+
+/* 确保按钮不被其他元素遮挡 */
+.theme-switcher,
+.theme-btn {

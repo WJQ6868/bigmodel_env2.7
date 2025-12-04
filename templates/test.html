@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>模型数量测试</title>
+    <style>
+        body { 
+            font-family: Arial; 
+            padding: 40px; 
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); 
+            color: #fff; 
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 { 
+            color: #00ff00; 
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 40px;
+        }
+        .count {
+            text-align: center;
+            font-size: 72px;
+            color: #fbbf24;
+            margin: 40px 0;
+            font-weight: bold;
+        }
+        .models {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+        .model { 
+            padding: 20px; 
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+        .model:hover {
+            transform: translateY(-5px);
+        }
+        .model h3 {
+            margin: 0 0 10px 0;
+            font-size: 24px;
+        }
+        .status {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 队列模型检测</h1>
+        <div id="result">加载中...</div>
+        <div class="models" id="models"></div>
+    </div>
+    
+    <script>
+        console.log('%c🔍 开始检测模型...', 'color: #00ff00; font-size: 18px;');
+        
+        fetch('/api/queue/stats')
+            .then(r => {
+                console.log('API响应状态:', r.status);
+                return r.json();
+            })
+            .then(data => {
+                console.log('收到数据:', data);
+                const models = Object.keys(data);
+                console.log('%c✅ 检测到 ' + models.length + ' 个模型', 'color: #00ff00; font-size: 20px; font-weight: bold;');
+                console.log('模型列表:', models);
+                
+                const colors = {
+                    'latentsync': '#6366f1',
+                    'matanyone': '#ec4899',
+                    'ben2': '#22c55e',
+                    'voxcpm': '#f59e0b',
+                    'fireredtts2': '#ef4444'
+                };
+                
+                const names = {
+                    'latentsync': 'LatentSync',
+                    'matanyone': 'MatAnyone',
+                    'ben2': 'BEN2',
+                    'voxcpm': 'VoxCPM',
+                    'fireredtts2': 'FireRedTTS2'
+                };
+                
+                document.getElementById('result').innerHTML = `
+                    <div class="count">${models.length} 个模型</div>
+                    <p style="text-align: center; font-size: 18px; color: #999;">
+                        ✅ API正常工作，返回了所有模型数据
+                    </p>
+                `;
+                
+                document.getElementById('models').innerHTML = models.map(m => `
+                    <div class="model" style="background: ${colors[m] || '#3b82f6'}33; border: 2px solid ${colors[m] || '#3b82f6'};">
+                        <h3>${names[m] || m}</h3>
+                        <div class="status">
+                            排队: ${data[m].total_queued} | 
+                            处理: ${data[m].total_processing} | 
+                            完成: ${data[m].total_completed}
+                        </div>
+                    </div>
+                `).join('');
+            })
+            .catch(error => {
+                console.error('❌ 错误:', error);
+                document.getElementById('result').innerHTML = `
+                    <p style="color: #ef4444; text-align: center; font-size: 18px;">
+                        ❌ 加载失败: ${error.message}
+                    </p>
+                `;
+            });
+    </script>
+</body>
+</html>

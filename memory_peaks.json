@@ -1,0 +1,2966 @@
+[
+  {
+    "timestamp": "2025-12-02T17:54:57.742227",
+    "percent": 82.9,
+    "used_gb": 78.04,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 38646.53
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T17:55:01.311874",
+    "percent": 82.9,
+    "used_gb": 77.98,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 38646.53
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T17:55:06.859493",
+    "percent": 83.1,
+    "used_gb": 78.21,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 38846.53
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T17:55:11.889953",
+    "percent": 83.0,
+    "used_gb": 78.11,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 38697.21
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T17:55:16.843913",
+    "percent": 83.0,
+    "used_gb": 78.08,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 38697.21
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T17:55:21.843020",
+    "percent": 83.1,
+    "used_gb": 78.15,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 38697.21
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T17:55:26.836881",
+    "percent": 83.0,
+    "used_gb": 78.13,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 38697.21
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T17:55:31.855408",
+    "percent": 83.0,
+    "used_gb": 78.1,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 38697.21
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T17:55:36.838862",
+    "percent": 83.7,
+    "used_gb": 78.72,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 39077.48
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T17:55:41.847233",
+    "percent": 83.6,
+    "used_gb": 78.63,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 39077.48
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T17:55:46.849895",
+    "percent": 83.4,
+    "used_gb": 78.49,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 39077.48
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T17:55:51.323622",
+    "percent": 83.4,
+    "used_gb": 78.45,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 39077.48
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T17:55:56.848017",
+    "percent": 83.5,
+    "used_gb": 78.54,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 39077.48
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T17:56:01.827088",
+    "percent": 83.4,
+    "used_gb": 78.47,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 39077.48
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T17:56:06.868147",
+    "percent": 83.4,
+    "used_gb": 78.44,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 39077.48
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T17:56:11.892838",
+    "percent": 83.3,
+    "used_gb": 78.41,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 39077.48
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T17:56:16.827732",
+    "percent": 83.4,
+    "used_gb": 78.48,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 39077.48
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T17:56:21.860943",
+    "percent": 83.4,
+    "used_gb": 78.46,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 39077.48
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T17:56:26.837973",
+    "percent": 83.4,
+    "used_gb": 78.42,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 39077.48
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T17:56:31.883632",
+    "percent": 83.4,
+    "used_gb": 78.43,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 39077.48
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T17:56:36.851205",
+    "percent": 83.4,
+    "used_gb": 78.46,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 39077.48
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T17:56:41.969094",
+    "percent": 83.4,
+    "used_gb": 78.46,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 39077.48
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T17:56:46.839135",
+    "percent": 83.4,
+    "used_gb": 78.48,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 39077.48
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T17:56:51.936857",
+    "percent": 83.4,
+    "used_gb": 78.49,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 39077.48
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T17:57:52.830915",
+    "percent": 83.0,
+    "used_gb": 78.1,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 38675.47
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T17:58:53.846904",
+    "percent": 83.4,
+    "used_gb": 78.44,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 39054.02
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T17:59:54.833802",
+    "percent": 84.6,
+    "used_gb": 79.59,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 40170.86
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T18:00:55.846556",
+    "percent": 84.9,
+    "used_gb": 79.85,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 40575.97
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T18:02:40.467825",
+    "percent": 85.2,
+    "used_gb": 80.2,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 40848.86
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T18:02:41.278137",
+    "percent": 85.1,
+    "used_gb": 80.06,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 40698.93
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T18:02:46.172140",
+    "percent": 85.1,
+    "used_gb": 80.02,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 40698.93
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T18:02:51.095269",
+    "percent": 85.1,
+    "used_gb": 80.02,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 40698.93
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T18:02:56.174405",
+    "percent": 85.1,
+    "used_gb": 80.05,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 40698.93
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T18:03:01.112561",
+    "percent": 85.1,
+    "used_gb": 80.04,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 40698.93
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T18:03:06.186630",
+    "percent": 85.6,
+    "used_gb": 80.54,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 41079.52
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T18:03:11.110941",
+    "percent": 85.6,
+    "used_gb": 80.56,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 41079.27
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T18:03:16.415328",
+    "percent": 85.7,
+    "used_gb": 80.59,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 41079.27
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T18:03:21.132180",
+    "percent": 85.6,
+    "used_gb": 80.5,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 41079.27
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T18:03:26.238944",
+    "percent": 85.5,
+    "used_gb": 80.48,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 41079.27
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T18:03:31.944807",
+    "percent": 85.5,
+    "used_gb": 80.4,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 41079.27
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T18:03:36.869016",
+    "percent": 85.5,
+    "used_gb": 80.44,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 41079.27
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T18:03:41.960639",
+    "percent": 85.5,
+    "used_gb": 80.41,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 41079.27
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T18:03:46.840169",
+    "percent": 85.5,
+    "used_gb": 80.46,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 41079.27
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T18:03:51.819241",
+    "percent": 85.4,
+    "used_gb": 80.31,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 41079.27
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T18:03:56.834099",
+    "percent": 85.4,
+    "used_gb": 80.38,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 41079.27
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T18:04:01.818785",
+    "percent": 85.4,
+    "used_gb": 80.36,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 41079.27
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T18:04:06.835130",
+    "percent": 85.5,
+    "used_gb": 80.41,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 41079.27
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T18:04:11.816643",
+    "percent": 85.2,
+    "used_gb": 80.12,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 40874.37
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T18:04:16.825174",
+    "percent": 85.0,
+    "used_gb": 79.99,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 40724.49
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T18:04:21.821425",
+    "percent": 85.1,
+    "used_gb": 80.07,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 40724.49
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T18:04:26.858735",
+    "percent": 85.1,
+    "used_gb": 80.04,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 40724.49
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T18:04:55.819091",
+    "percent": 85.1,
+    "used_gb": 80.02,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 40699.48
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T18:05:55.840910",
+    "percent": 85.1,
+    "used_gb": 80.05,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 40649.19
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T18:15:46.305542",
+    "percent": 85.8,
+    "used_gb": 80.68,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 41055.47
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T18:15:51.813040",
+    "percent": 85.7,
+    "used_gb": 80.64,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 41055.47
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T18:15:56.795493",
+    "percent": 85.8,
+    "used_gb": 80.68,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 41055.47
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T18:16:01.805236",
+    "percent": 85.8,
+    "used_gb": 80.68,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 41055.47
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-02T18:16:06.798467",
+    "percent": 85.7,
+    "used_gb": 80.66,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3511445,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 41055.47
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6435.93
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6267.76
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 4042.79
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 2882.99
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-03T10:13:37.617803",
+    "percent": 81.8,
+    "used_gb": 76.92,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3662197,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 43924.44
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 10330.84
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6627.1
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6257.51
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 3150.21
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-03T10:14:37.645195",
+    "percent": 85.8,
+    "used_gb": 80.68,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3662197,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 37398.48
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 10231.84
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6568.1
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6257.51
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 3057.21
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-03T10:24:06.551051",
+    "percent": 87.2,
+    "used_gb": 82.01,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3662197,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 37548.48
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 10231.09
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6567.85
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6257.26
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 3056.46
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-03T10:24:08.065431",
+    "percent": 87.2,
+    "used_gb": 82.04,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3662197,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 37548.48
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 10231.09
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6567.85
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6257.26
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 3056.46
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-03T10:24:13.592711",
+    "percent": 87.2,
+    "used_gb": 82.02,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3662197,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 37548.48
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 10231.09
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6567.85
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6257.26
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 3056.46
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-03T10:24:18.596449",
+    "percent": 87.2,
+    "used_gb": 82.06,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3662197,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 37548.48
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 10231.09
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6567.85
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6257.26
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 3056.46
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-03T10:24:23.646604",
+    "percent": 87.1,
+    "used_gb": 81.95,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3662197,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 37548.48
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 10231.09
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6567.85
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6257.26
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 3056.46
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-03T10:24:28.613379",
+    "percent": 87.1,
+    "used_gb": 81.95,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3662197,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 37548.48
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 10231.09
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6567.85
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6257.26
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 3056.46
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-03T10:24:33.600372",
+    "percent": 87.1,
+    "used_gb": 81.93,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3662197,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 37548.48
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 10231.09
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6567.85
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6257.26
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 3056.46
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-03T10:24:38.638329",
+    "percent": 87.1,
+    "used_gb": 81.98,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3662197,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 37548.48
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 10231.09
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6567.85
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6257.26
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 3056.46
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-03T10:24:43.591017",
+    "percent": 87.1,
+    "used_gb": 81.93,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3662197,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 37548.48
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 10231.09
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6567.85
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6257.26
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 3056.46
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-03T10:24:48.609140",
+    "percent": 87.1,
+    "used_gb": 81.93,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3662197,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 37548.48
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 10231.09
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6567.85
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6257.26
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 3056.46
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-03T10:24:53.588831",
+    "percent": 87.0,
+    "used_gb": 81.87,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3662197,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 37548.48
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 10231.09
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6567.85
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6257.26
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 3056.46
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-03T10:24:58.701657",
+    "percent": 87.2,
+    "used_gb": 82.08,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3662197,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 37548.48
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 10231.09
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6567.85
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6257.26
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 3056.46
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-03T10:25:03.585960",
+    "percent": 87.1,
+    "used_gb": 81.95,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3662197,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 37548.48
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 10231.09
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6567.85
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6257.26
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 3056.46
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-03T10:25:08.699929",
+    "percent": 87.1,
+    "used_gb": 81.91,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3662197,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 37548.48
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 10231.09
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6567.85
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6257.26
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 3056.46
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-03T10:25:37.591971",
+    "percent": 87.1,
+    "used_gb": 81.93,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3662197,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 37548.48
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 10231.09
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6567.85
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6257.26
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 3056.46
+      }
+    ],
+    "type": "peak"
+  },
+  {
+    "timestamp": "2025-12-03T10:26:37.635200",
+    "percent": 87.0,
+    "used_gb": 81.89,
+    "total_gb": 94.08,
+    "top_processes": [
+      {
+        "pid": 3662197,
+        "name": "python",
+        "cmdline": "python main.py --listen 0.0.0.0 --port 7100",
+        "memory_mb": 37548.48
+      },
+      {
+        "pid": 1621585,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/latentsync/bin/python gradio_api.py --server_name 0.0.0.0 --server_port ",
+        "memory_mb": 10231.09
+      },
+      {
+        "pid": 1971004,
+        "name": "python",
+        "cmdline": "/home/appuser/.conda/envs/videofactory/bin/python manage.py runserver 0.0.0.0:18000",
+        "memory_mb": 6567.85
+      },
+      {
+        "pid": 3058949,
+        "name": "python",
+        "cmdline": "/home/bairuowei/.conda/envs/voxcpm/bin/python app.py",
+        "memory_mb": 6257.26
+      },
+      {
+        "pid": 1165786,
+        "name": "python",
+        "cmdline": "python webui.py --port 17861",
+        "memory_mb": 3056.46
+      }
+    ],
+    "type": "peak"
+  }
+]

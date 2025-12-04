@@ -1,0 +1,136 @@
+{
+  "bairuowei": [
+    {
+      "id": "text_to_image",
+      "name": "文生图",
+      "icon": "fa-image"
+    },
+    {
+      "id": "image_to_image",
+      "name": "图生图",
+      "icon": "fa-images"
+    },
+    {
+      "id": "text_to_audio",
+      "name": "文生音频",
+      "icon": "fa-music"
+    },
+    {
+      "id": "text_to_video",
+      "name": "文生视频",
+      "icon": "fa-video"
+    },
+    {
+      "id": "video_to_video",
+      "name": "视频生视频",
+      "icon": "fa-film"
+    },
+    {
+      "id": "shuziren",
+      "name": "数字人",
+      "icon": "fa-user"
+    },
+    {
+      "id": "image_to_video",
+      "name": "图生视频",
+      "icon": "fa-photo-video"
+    },
+    {
+      "id": "image_to_text",
+      "name": "图像提取文本",
+      "icon": "fa-file-alt"
+    },
+    {
+      "id": "text_edit_image",
+      "name": "文改图",
+      "icon": "fa-paint-brush"
+    },
+    {
+      "id": "ai_chat",
+      "name": "AI对话模型",
+      "icon": "fa-comments"
+    },
+    {
+      "id": "video_processing",
+      "name": "视频处理",
+      "icon": "fa-video"
+    },
+    {
+      "id": "audio_processing",
+      "name": "音频处理",
+      "icon": "fa-volume-up"
+    },
+    {
+      "id": "speech_recognition",
+      "name": "语音识别",
+      "icon": "fa-microphone"
+    },
+    {
+      "id": "image_processing",
+      "name": "图像处理",
+      "icon": "fa-image"
+    },
+    {
+      "id": "other",
+      "name": "其他",
+      "icon": "fa-folder"
+    },
+    {
+      "id": "text_generation",
+      "name": "文本生成",
+      "icon": "fa-pen"
+    },
+    {
+      "id": "memory_model",
+      "name": "记忆模型",
+      "icon": "fa-brain"
+    },
+    {
+      "id": "model_training",
+      "name": "模型训练",
+      "icon": "fa-graduation-cap"
+    }
+  ],
+  "appuser": [
+    {
+      "id": "text_to_image",
+      "name": "文生图",
+      "icon": "fa-image"
+    },
+    {
+      "id": "image_to_image",
+      "name": "图生图",
+      "icon": "fa-images"
+    },
+    {
+      "id": "text_to_audio",
+      "name": "文生音频",
+      "icon": "fa-music"
+    },
+    {
+      "id": "text_to_video",
+      "name": "文生视频",
+      "icon": "fa-video"
+    },
+    {
+      "id": "image_to_text",
+      "name": "图像提取文本",
+      "icon": "fa-file-alt"
+    },
+    {
+      "id": "text_edit_image",
+      "name": "文改图",
+      "icon": "fa-paint-brush"
+    },
+    {
+      "id": "ai_chat",
+      "name": "AI对话模型",
+      "icon": "fa-comments"
+    },
+    {
+      "id": "other",
+      "name": "其他",
+      "icon": "fa-folder"
+    }
+  ]
+}

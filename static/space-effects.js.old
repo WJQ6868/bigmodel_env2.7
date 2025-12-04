@@ -1,0 +1,217 @@
+// 宇宙主题 - 星星和流星效果（流星方向和拖尾一致）
+
+(function() {
+    'use strict';
+    
+    // 创建星星容器
+    function createStarsContainer() {
+        const container = document.createElement('div');
+        container.id = 'stars-container';
+        document.body.insertBefore(container, document.body.firstChild);
+        return container;
+    }
+    
+    // 生成星星
+    function createStars(container, count) {
+        const starsLayer = document.createElement('div');
+        starsLayer.className = 'stars-layer';
+        
+        // 星星颜色数组（大部分是白色，少数彩色）
+        const starColors = [
+            { color: '#FFFFFF', weight: 70 },  // 白色 70%
+            { color: '#FFE4B5', weight: 10 },  // 淡黄色 10%
+            { color: '#ADD8E6', weight: 10 },  // 淡蓝色 10%
+            { color: '#FFB6C1', weight: 5 },   // 淡粉色 5%
+            { color: '#E0FFFF', weight: 5 }    // 淡青色 5%
+        ];
+        
+        // 根据权重选择颜色
+        function getStarColor() {
+            const random = Math.random() * 100;
+            let cumulative = 0;
+            for (const colorObj of starColors) {
+                cumulative += colorObj.weight;
+                if (random <= cumulative) {
+                    return colorObj.color;
+                }
+            }
+            return '#FFFFFF';
+        }
+        
+        for (let i = 0; i < count; i++) {
+            const star = document.createElement('div');
+            star.className = 'star star-twinkle';
+            
+            // 随机位置
+            const left = Math.random() * 100;
+            const top = Math.random() * 100;
+            
+            // 随机大小（增大星星尺寸：1.5-4px，少数更大）
+            const sizeRandom = Math.random();
+            let size;
+            if (sizeRandom > 0.95) {
+                size = 4; // 5% 的星星较大
+            } else if (sizeRandom > 0.85) {
+                size = 3; // 10% 的星星中等
+            } else if (sizeRandom > 0.70) {
+                size = 2; // 15% 的星星稍大
+            } else {
+                size = 1.5; // 70% 的星星正常
+            }
+            
+            // 随机闪烁时长和延迟
+            const duration = 2 + Math.random() * 4; // 2-6秒
+            const delay = Math.random() * 5; // 0-5秒延迟
+            
+            // 获取颜色
+            const color = getStarColor();
+            const isColored = color !== '#FFFFFF';
+            
+            if (isColored) {
+                star.classList.add('star-colored');
+            }
+            
+            star.style.cssText = `
+                left: ${left}%;
+                top: ${top}%;
+                width: ${size}px;
+                height: ${size}px;
+                background: ${color};
+                --duration: ${duration}s;
+                --delay: ${delay}s;
+            `;
+            
+            starsLayer.appendChild(star);
+        }
+        
+        container.appendChild(starsLayer);
+    }
+    
+    // 创建流星（流星和拖尾方向一致，由远及近变大）
+    function createShootingStar() {
+        const shootingStar = document.createElement('div');
+        shootingStar.className = 'shooting-star';
+        
+        // 随机选择方向：右上到左下 或 左上到右下
+        const direction = Math.random() > 0.5 ? 'right-to-left' : 'left-to-right';
+        
+        let left, top, x, y, angle;
+        
+        if (direction === 'right-to-left') {
+            // 从右上到左下
+            left = 65 + Math.random() * 35; // 65-100%（右侧）
+            top = Math.random() * 25; // 0-25%（上方）
+            
+            const distance = 500 + Math.random() * 600; // 500-1100px
+            angle = 35 + Math.random() * 25; // 35-60度角
+            const angleRad = (angle * Math.PI) / 180;
+            
+            x = -distance * Math.cos(angleRad); // 向左
+            y = distance * Math.sin(angleRad);   // 向下
+            
+            // 拖尾角度：与运动方向一致（指向运动的方向）
+            // 运动是向左下，所以拖尾也应该指向左下
+            // 由于拖尾是从流星头部向后延伸，需要旋转到运动方向
+            shootingStar.setAttribute('data-trail-angle', -angle); // 负角度表示向左下
+            
+        } else {
+            // 从左上到右下
+            left = Math.random() * 35; // 0-35%（左侧）
+            top = Math.random() * 25; // 0-25%（上方）
+            
+            const distance = 500 + Math.random() * 600;
+            angle = 35 + Math.random() * 25; // 35-60度角
+            const angleRad = (angle * Math.PI) / 180;
+            
+            x = distance * Math.cos(angleRad);  // 向右
+            y = distance * Math.sin(angleRad);  // 向下
+            
+            // 拖尾角度：指向右下方向
+            shootingStar.setAttribute('data-trail-angle', angle);
+        }
+        
+        // 随机持续时间
+        const duration = 1.8 + Math.random() * 2.2; // 1.8-4秒
+        
+        shootingStar.style.cssText = `
+            left: ${left}%;
+            top: ${top}%;
+            --x: ${x}px;
+            --y: ${y}px;
+            --duration: ${duration}s;
+            --trail-angle: ${shootingStar.getAttribute('data-trail-angle')}deg;
+        `;
+        
+        document.body.appendChild(shootingStar);
+        
+        // 添加动画类
+        setTimeout(() => {
+            shootingStar.classList.add('shooting-star-active');
+        }, 50);
+        
+        // 动画结束后移除
+        setTimeout(() => {
+            shootingStar.remove();
+        }, duration * 1000 + 100);
+    }
+    
+    // 定期创建流星
+    function startShootingStars() {
+        function scheduleNext() {
+            // 随机间隔 3-8秒
+            const interval = 3000 + Math.random() * 5000;
+            setTimeout(() => {
+                createShootingStar();
+                scheduleNext();
+            }, interval);
+        }
+        scheduleNext();
+    }
+    
+    // 初始化
+    function init() {
+        // 创建容器
+        const container = createStarsContainer();
+        
+        // 根据屏幕大小决定星星数量
+        const screenArea = window.innerWidth * window.innerHeight;
+        const starCount = Math.floor(screenArea / 6000); // 约每6000px²一颗星
+        
+        // 创建星星（3层，不同大小和密度）
+        createStars(container, Math.floor(starCount * 0.6)); // 第一层：小星星
+        createStars(container, Math.floor(starCount * 0.3)); // 第二层：中星星
+        createStars(container, Math.floor(starCount * 0.1)); // 第三层：大星星
+        
+        // 开始流星效果
+        setTimeout(() => {
+            startShootingStars();
+        }, 2000); // 2秒后开始第一颗流星
+        
+        console.log('🌌 宇宙主题已加载 - 星星数量:', starCount);
+    }
+    
+    // 页面加载完成后初始化
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+    
+    // 窗口大小改变时重新生成星星
+    let resizeTimer;
+    window.addEventListener('resize', function() {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function() {
+            const container = document.getElementById('stars-container');
+            if (container) {
+                container.innerHTML = '';
+                const screenArea = window.innerWidth * window.innerHeight;
+                const starCount = Math.floor(screenArea / 6000);
+                createStars(container, Math.floor(starCount * 0.6));
+                createStars(container, Math.floor(starCount * 0.3));
+                createStars(container, Math.floor(starCount * 0.1));
+            }
+        }, 500);
+    });
+    
+})();

@@ -1,0 +1,1471 @@
+[
+  {
+    "id": 70,
+    "name": "IOPaint",
+    "description": "开源图像修复/擦除/外延工具，支持LaMa擦除、Stable Diffusion系列修复/外延、AnyText文字绘制、PowerPaint等。已本地化部署，Web界面端口7130，首次启动自动下载所需模型。",
+    "api_url": "http://192.168.3.136:7130",
+    "service_path": "/home/bairuowei/IOPaint",
+    "start_script": "scripts/start_IOPaint.sh",
+    "stop_script": "scripts/stop_IOPaint.sh",
+    "status": "normal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/IOPaint/logs",
+    "command_details": "启动：bash scripts/start_IOPaint.sh\n停止：bash scripts/stop_IOPaint.sh\n说明：IOPaint图像修复与外延，端口7130，支持CPU/GPU运行",
+    "ports": "7130",
+    "port": 7130,
+    "user_type": "bairuowei",
+    "categories": [
+      "image_to_image",
+      "image_processing",
+      "text_edit_image"
+    ]
+  },
+  {
+    "id": 68,
+    "name": "DiffRhythm2",
+    "description": "歌曲生成模型 DiffRhythm2（多语言歌词与风格提示，支持参考音频）。自动下载权重，输出 MP3 到 results 目录。",
+    "api_url": "http://192.168.3.136:7150",
+    "service_path": "/home/bairuowei/DiffRhythm2-Deployment/repo/DiffRhythm2",
+    "start_script": "start.sh",
+    "stop_script": "stop.sh",
+    "status": "abnormal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/DiffRhythm2-Deployment/repo/DiffRhythm2/webui.log",
+    "command_details": "启动：./start.sh（Conda env diffrhythm2，端口7150）\n停止：./stop.sh\nWeb界面：http://192.168.3.136:7150\n说明：歌词支持结构标记；风格可文本或参考音频。",
+    "ports": "7150",
+    "port": 7150,
+    "user_type": "bairuowei",
+    "categories": [
+      "text_to_audio"
+    ]
+  },
+  {
+    "id": 1,
+    "name": "Index-tts2",
+    "description": "核心用于语音合成的模型，实际部署中占用 GPU 显存约 20GB，支持高质量语音生成，适用于单角色通用语音输出场景（如有声内容制作、智能语音交互）。",
+    "api_url": "http://192.168.3.136:17861",
+    "service_path": "/home/bairuowei/index-tts",
+    "start_script": "start_gpu1.sh",
+    "stop_script": "stop.sh",
+    "status": "normal",
+    "categories": [
+      "text_to_audio"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "facefusion",
+    "description": "视频换脸专用模型，显存需求约 15GB，可将视频中的人脸替换为目标人脸，支持离线处理长视频，换脸效果自然度高，适用于影视后期、创意视频制作（需合规使用）。",
+    "api_url": "http://192.168.3.136:7866",
+    "service_path": "/home/bairuowei/facefusion_project/facefusion",
+    "start_script": "start_api.sh",
+    "stop_script": "stop.sh",
+    "status": "abnormal",
+    "categories": [
+      "video_to_video"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "LatentSync",
+    "description": "实际使用的高性能视频生成模型，显存需求 25GB，支持生成高分辨率、高帧率的视频内容，核心优势是视频帧间连贯性强，适用于专业级视频创作（如广告、短片）。",
+    "api_url": "http://192.168.3.136:7860",
+    "service_path": "/home/bairuowei/LatentSync",
+    "start_script": "start7860.sh",
+    "stop_script": "stop.sh",
+    "status": "normal",
+    "categories": [
+      "text_to_video",
+      "image_to_video"
+    ],
+    "gpu_id": 1,
+    "port": 7860,
+    "start_scripts": [
+      {
+        "name": "启动服务(7860)",
+        "script": "start7860.sh",
+        "stop_script": "stop7860.sh",
+        "port": 7860
+      },
+      {
+        "name": "启动服务(7861)",
+        "script": "start7861.sh",
+        "stop_script": "stop7861.sh",
+        "port": 7861
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "FireRedTTS2",
+    "description": "专注于 “双人对话 TTS” 的语音合成模型，显存需求约 10GB，可模拟两个不同角色的语音交互，能生成符合对话逻辑的多角色语音，适用于对话机器人、多角色有声剧等场景。",
+    "api_url": "http://192.168.3.136:7850",
+    "service_path": "/home/bairuowei/FireRedTTS2",
+    "start_script": "start.sh",
+    "stop_script": "stop.sh",
+    "status": "normal",
+    "categories": [
+      "text_to_audio"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "InspireMusic",
+    "description": "通用音乐生成模型，显存需求约 10GB，支持通过文本描述（如 “轻快的钢琴曲”“悲伤的小提琴曲”）生成完整音乐片段，可调整音乐风格、时长、乐器类型，适用于创意音乐素材制作。",
+    "api_url": "http://192.168.3.136:7840",
+    "service_path": "/home/bairuowei/InspireMusic-Deployment",
+    "start_script": "start.sh",
+    "stop_script": "stop.sh",
+    "status": "normal",
+    "categories": [
+      "text_to_audio"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Deep-Live-Cam",
+    "description": "实时换脸模型，显存需求约 12GB，核心优势是 “实时性”—— 可通过摄像头捕捉实时画面并完成换脸（如直播、视频通话），但处理时长较短的实时场景，不支持长视频离线处理。",
+    "api_url": "http://192.168.3.136:7830",
+    "service_path": "/home/bairuowei/Deep-Live-Cam",
+    "start_script": "start.sh",
+    "stop_script": "stop.sh",
+    "status": "abnormal",
+    "categories": [
+      "video_to_video"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "deploy_wan2.2",
+    "description": "通用 “文生视频 / 图生视频” 模型，显存需求约 15GB，可通过文本描述（如 “一只猫在草地上跑”）或参考图片生成对应视频，适用于快速生成创意视频素材。",
+    "api_url": "http://192.168.3.136:7820",
+    "service_path": "/home/bairuowei/deploy_wan2.2",
+    "start_script": "start.sh",
+    "stop_script": "stop.sh",
+    "status": "normal",
+    "categories": [
+      "text_to_video",
+      "image_to_video"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "HunyuanVideo-Avatar",
+    "description": "（模型文件已删除）专注 “大型数字人视频” 的生成模型，显存需求约 18GB，可生成数字人形象的动态视频（如数字人演讲、动作展示），支持数字人姿态、表情的精细化控制。",
+    "api_url": "http://192.168.3.136:7810",
+    "service_path": "/home/bairuowei/HunyuanVideo-Avatar",
+    "start_script": "start.sh",
+    "stop_script": "stop.sh",
+    "status": "abnormal",
+    "categories": [
+      "shuziren",
+      "text_to_video"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "OpenAvatarChat",
+    "description": "轻量级数字人对话模型，显存需求约 6GB，集成 “数字人形象 + 对话交互” 能力，可让数字人根据用户输入进行语音 / 文本对话，适用于轻量化数字人交互场景（如客服机器人）。",
+    "api_url": "http://192.168.3.136:8282/ui",
+    "service_path": "/home/bairuowei/OpenAvatarChat",
+    "start_script": "start.sh",
+    "stop_script": "stop.sh",
+    "status": "abnormal",
+    "categories": [
+      "shuziren",
+      "ai_chat"
+    ]
+  },
+  {
+    "id": 10,
+    "name": "videofactory-server",
+    "description": "视频相关后端服务模型，显存需求 < 1GB，功能是支撑其他视频类模型（如视频生成、视频处理）的后台运行（如任务调度、数据传输），无独立业务功能，仅作为基础服务。",
+    "api_url": "http://192.168.3.136:8000",
+    "service_path": "/home/bairuowei/videofactory-server",
+    "start_script": "start.sh",
+    "stop_script": "stop.sh",
+    "status": "abnormal",
+    "categories": [
+      "other"
+    ]
+  },
+  {
+    "id": 11,
+    "name": "OmniAvatar",
+    "description": "（NAS备份）虚拟形象生成模型，显存需求约 12GB，核心功能是创建自定义虚拟形象（如卡通风格、写实风格），支持调整形象的五官、发型、服饰，不包含对话交互能力，仅聚焦 “形象生成”。",
+    "api_url": "http://192.168.3.136:7800",
+    "service_path": "/home/bairuowei/OmniAvatar",
+    "start_script": "start.sh",
+    "stop_script": "stop.sh",
+    "status": "abnormal",
+    "categories": [
+      "shuziren",
+      "image_to_image"
+    ]
+  },
+  {
+    "id": 12,
+    "name": "ACE-Step-Deployment",
+    "description": "轻量型视频生成模型，显存需求约 12GB，主打快速视频生成，虽分辨率、帧率略低于 LatentSync，但生成速度更快，适用于对效率要求高的场景（如短视频初稿）。",
+    "api_url": "http://192.168.3.136:7790",
+    "service_path": "/home/bairuowei/ACE-Step-Deployment",
+    "start_script": "start_ace_step_optimized.sh",
+    "stop_script": "stop.sh",
+    "status": "abnormal",
+    "categories": [
+      "text_to_video"
+    ]
+  },
+  {
+    "id": 13,
+    "name": "CosyVoice",
+    "description": "轻量级方言语音合成模型，仅需约 4GB 显存，核心优势是支持多种方言（如粤语、四川话等）的语音生成，解决通用 TTS 方言适配不足的问题，适用于地方化语音服务。",
+    "api_url": "http://192.168.3.136:50004",
+    "service_path": "/home/appuser/bigmodel/CosyVoice",
+    "start_script": "service.sh start",
+    "stop_script": "service.sh stop",
+    "status": "normal",
+    "has_web": true,
+    "log_path": "/home/appuser/bigmodel/CosyVoice/server.log",
+    "command_details": "指定50004端口运行方言模型命令：python webui.py --port 50004 --model_dir pretrained_models/CosyVoice-300M-Instruct\n启动：service.sh start\n状态：service.sh status\n停止：service.sh stop\n监控：service.sh monitor",
+    "ports": "50000,50001,50002,50004",
+    "categories": [
+      "text_to_audio"
+    ]
+  },
+  {
+    "id": 14,
+    "name": "FunASR",
+    "description": "语音识别专用模型，显存需求约 3GB，可将输入的语音信号精准转换为文本，支持实时或离线语音转写，适用于会议记录、字幕生成、语音指令识别等场景。",
+    "api_url": "http://192.168.3.136:48001",
+    "service_path": "/home/appuser/bigmodel/FunASR",
+    "start_script": "service.sh start",
+    "stop_script": "service.sh stop",
+    "status": "abnormal",
+    "has_web": true,
+    "log_path": "/home/appuser/bigmodel/FunASR/runtime/python/http/server.log",
+    "command_details": "启动：service.sh start\n状态：service.sh status\n停止：service.sh stop\n监控：service.sh monitor",
+    "ports": "48001",
+    "categories": [
+      "image_to_text"
+    ]
+  },
+  {
+    "id": 15,
+    "name": "ComfyUI",
+    "description": "基于可视化工作流的图像生成工具 / 模型，显存需求约 20GB，支持用户通过拖拽节点搭建图像生成流程（如 “文本→初图→降噪→高清化”），可精细化控制生成效果，适用于专业图像创作（如插画、设计图）。",
+    "api_url": "http://192.168.3.136:8188",
+    "service_path": "/home/appuser/bigmodel/ComfyUI",
+    "start_script": "service.sh start",
+    "stop_script": "service.sh stop",
+    "status": "abnormal",
+    "has_web": true,
+    "log_path": "/home/appuser/bigmodel/ComfyUI/server.log",
+    "command_details": "启动：service.sh start\n状态：service.sh status\n停止：service.sh stop\n监控：service.sh monitor",
+    "ports": "8188",
+    "categories": [
+      "text_to_image",
+      "image_to_image"
+    ]
+  },
+  {
+    "id": 16,
+    "name": "MuseTalk",
+    "description": "视频生成模型",
+    "api_url": "http://192.168.3.136:60000",
+    "service_path": "/home/appuser/bigmodel/MuseTalk",
+    "start_script": "service.sh start",
+    "stop_script": "service.sh stop",
+    "status": "abnormal",
+    "has_web": false,
+    "log_path": "/home/appuser/bigmodel/MuseTalk/server.log",
+    "command_details": "启动：service.sh start\n状态：service.sh status\n停止：service.sh stop\n监控：service.sh monitor",
+    "ports": "60000",
+    "categories": [
+      "text_to_video",
+      "shuziren"
+    ]
+  },
+  {
+    "id": 17,
+    "name": "OpenCut",
+    "description": "实际使用的视频处理模型，显存需求约 10GB，核心功能是视频剪辑自动化（如自动分割视频片段、去除冗余内容、添加转场），支持离线处理中长时长视频，适用于视频后期快速剪辑。",
+    "api_url": "http://192.168.3.136:7861",
+    "service_path": "/home/appuser/bigmodel/OpenCut",
+    "start_script": "service.sh start",
+    "stop_script": "service.sh stop",
+    "status": "normal",
+    "has_web": false,
+    "log_path": "/home/appuser/bigmodel/OpenCut/server.log",
+    "command_details": "启动：service.sh start\n状态：service.sh status\n停止：service.sh stop\n监控：service.sh monitor",
+    "ports": "7861",
+    "categories": [
+      "video_to_video"
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Qwen-Image",
+    "description": "图像多模态理解模型，显存需求约 6GB，核心功能是 “理解图像内容”（如识别图像中的物体、场景、文本），支持图像与文本的跨模态交互（如 “根据图像写描述”“回答图像相关问题”），不具备图像生成能力。",
+    "api_url": "http://192.168.3.136:7862",
+    "service_path": "/home/appuser/bigmodel/Qwen-Image",
+    "start_script": "service.sh start",
+    "stop_script": "service.sh stop",
+    "status": "abnormal",
+    "has_web": false,
+    "log_path": "/home/appuser/bigmodel/Qwen-Image/server.log",
+    "command_details": "启动：service.sh start\n状态：service.sh status\n停止：service.sh stop\n监控：service.sh monitor",
+    "ports": "7862",
+    "categories": [
+      "image_to_text",
+      "ai_chat"
+    ]
+  },
+  {
+    "id": 19,
+    "name": "SenseVoice",
+    "description": "语音理解模型，显存需求约 3GB，在语音识别（转文本）基础上，进一步解析语音中的语义、情感倾向、意图等深层信息，适用于智能客服（理解用户诉求）、情感交互等场景。",
+    "api_url": "http://192.168.3.136:7863",
+    "service_path": "/home/appuser/bigmodel/SenseVoice",
+    "start_script": "service.sh start",
+    "stop_script": "service.sh stop",
+    "status": "normal",
+    "has_web": false,
+    "log_path": "/home/appuser/bigmodel/SenseVoice/server.log",
+    "command_details": "启动：service.sh start\n状态：service.sh status\n停止：service.sh stop\n监控：service.sh monitor",
+    "ports": "7863",
+    "categories": [
+      "image_to_text"
+    ]
+  },
+  {
+    "id": 20,
+    "name": "ollama",
+    "description": "轻量级大语言模型（LLM）部署框架，显存需求约 8GB，支持快速部署开源 LLM（如 Llama、Qwen），提供简单的 API 接口供调用，核心优势是部署门槛低、适配轻量 LLM，适用于小规模 LLM 应用。",
+    "api_url": "http://192.168.3.136:11434",
+    "service_path": "/home/appuser/bigmodel/ollama",
+    "start_script": "service.sh start",
+    "stop_script": "service.sh stop",
+    "status": "normal",
+    "has_web": false,
+    "log_path": "/home/appuser/bigmodel/ollama/server.log",
+    "command_details": "启动：service.sh start\n状态：service.sh status\n停止：service.sh stop\n监控：service.sh monitor",
+    "ports": "11434",
+    "categories": [
+      "ai_chat"
+    ]
+  },
+  {
+    "id": 21,
+    "name": "xinference",
+    "description": "通用模型推理框架，显存需求约 10GB，支持多类型模型（LLM、图像模型、语音模型）的推理部署，支持模型量化、负载均衡，功能比 ollama 更全面，但部署复杂度略高，适用于多模型协同的推理场景。",
+    "api_url": "http://192.168.3.136:9997",
+    "service_path": "/home/appuser/bigmodel/xinference",
+    "start_script": "service.sh start",
+    "stop_script": "service.sh stop",
+    "status": "normal",
+    "has_web": false,
+    "log_path": "/home/appuser/bigmodel/xinference/server.log",
+    "command_details": "启动：service.sh start\n状态：service.sh status\n停止：service.sh stop\n监控：service.sh monitor",
+    "ports": "9997",
+    "categories": [
+      "other"
+    ]
+  },
+  {
+    "id": 22,
+    "name": "VoxCPM",
+    "description": "实际使用的语音合成模型，显存占用约 6GB，平衡了语音质量与显存需求，适用于对语音保真度有一定要求但显存资源有限的场景（如轻量型语音交互设备）。",
+    "api_url": "http://192.168.3.136:7760",
+    "service_path": "/home/bairuowei/VoxCPM-Deployment",
+    "start_script": "start.sh",
+    "stop_script": "stop.sh",
+    "status": "normal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/VoxCPM-Deployment/voxcpm.log",
+    "command_details": "启动：./start.sh\n状态：./status.sh\n停止：./stop.sh\nWeb界面：http://192.168.3.136:7760",
+    "ports": "7760",
+    "port": 7760,
+    "categories": [
+      "text_to_audio"
+    ]
+  },
+  {
+    "id": 23,
+    "name": "Linly-Dubbing",
+    "description": "视频配音专用模型，显存需求约 8GB，可自动为视频添加语音配音（支持文本转语音后匹配视频时长），支持多语言、多音色选择，仅聚焦 “配音”，无视频剪辑功能。",
+    "api_url": "http://192.168.3.136:7730",
+    "service_path": "/home/bairuowei/Linly-Dubbing-Deployment",
+    "start_script": "start.sh",
+    "stop_script": "stop.sh",
+    "status": "abnormal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/Linly-Dubbing-Deployment/linly_dubbing.log",
+    "command_details": "启动：./start.sh\n停止：./stop.sh\nWeb界面：http://192.168.3.136:7730",
+    "ports": "7730",
+    "port": 7730,
+    "categories": [
+      "text_to_audio",
+      "video_to_video"
+    ]
+  },
+  {
+    "id": 24,
+    "name": "LivePortrait",
+    "description": "聚焦 “人像动画” 的模型，显存需求约 10GB，可将静态人像图片（如照片）转换为动态视频（如人像眨眼、微笑、转头），核心是 “静态→动态” 的人像驱动，而非从零生成视频。",
+    "api_url": "http://192.168.3.136:7710",
+    "service_path": "/home/bairuowei/LivePortrait",
+    "start_script": "start.sh",
+    "stop_script": "stop.sh",
+    "status": "abnormal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/LivePortrait/liveportrait_run.log",
+    "command_details": "启动：./start.sh\n停止：./stop.sh\nWeb界面：http://192.168.3.136:7710",
+    "ports": "7710",
+    "port": 7710,
+    "categories": [
+      "image_to_video"
+    ]
+  },
+  {
+    "id": 25,
+    "name": "Sonic",
+    "description": "高性能语音合成模型，实际使用中显存需求最高（~25GB），支持高保真、长文本语音生成，能模拟更细腻的语音语调（如情感化语音），适用于专业级有声内容制作。",
+    "api_url": "http://192.168.3.136:7700",
+    "service_path": "/home/bairuowei/sonic",
+    "start_script": "start_sonic.sh",
+    "stop_script": "stop_sonic.sh",
+    "status": "abnormal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/sonic/sonic.log",
+    "command_details": "启动：bash start_sonic.sh\n停止：bash stop_sonic.sh\nWeb界面：http://192.168.3.136:7700",
+    "ports": "7700",
+    "port": 7700,
+    "user_type": "bairuowei",
+    "categories": [
+      "text_to_audio"
+    ]
+  },
+  {
+    "id": 26,
+    "name": "Kokoro",
+    "description": "轻量级开源TTS模型，仅82M参数，显存需求约2GB，支持多种英语声音（美式/英式），可调节语速，支持实时流式生成，适用于轻量级语音合成场景。",
+    "api_url": "http://192.168.3.136:7680",
+    "service_path": "/home/bairuowei/kokoro-deployment",
+    "start_script": "start.sh",
+    "stop_script": "stop.sh",
+    "status": "abnormal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/kokoro-deployment/kokoro/demo/kokoro.log",
+    "command_details": "启动：./start.sh\n停止：./stop.sh\nWeb界面：http://192.168.3.136:7680\n支持声音：20+种英语声音\n语速调节：0.5x-2.0x",
+    "ports": "7680",
+    "port": 7680,
+    "user_type": "bairuowei",
+    "categories": [
+      "text_to_audio"
+    ]
+  },
+  {
+    "id": 27,
+    "name": "NeuTTS-Air",
+    "description": "超轻量级实时语音克隆模型，仅需约2GB显存，支持3-15秒参考音频的瞬时声音克隆，生成自然流畅的语音。采用GGUF量化格式优化，支持CPU推理，适用于快速语音克隆、个性化TTS等场景。",
+    "api_url": "http://192.168.3.136:7670",
+    "service_path": "/home/bairuowei/neutts-air-deployment/neutts-air",
+    "start_script": "start.sh",
+    "stop_script": "stop.sh",
+    "status": "abnormal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/neutts-air-deployment/neutts-air/neutts.log",
+    "command_details": "启动：bash start_service.sh\n停止：pkill -f 'start_neutts_working.py'\nWeb界面：http://192.168.3.136:7670\nAPI接口：http://192.168.3.136:7670/api/predict/\n支持：3-15秒音频克隆、英文TTS、GGUF量化",
+    "ports": "7670",
+    "port": 7670,
+    "user_type": "bairuowei",
+    "categories": [
+      "text_to_audio"
+    ]
+  },
+  {
+    "id": 28,
+    "name": "Qwen3-VL",
+    "description": "多模态大语言模型，显存需求约36GB，支持图像理解、视频分析、文本对话、代码生成等功能。具备强大的视觉感知和空间理解能力，可处理图像描述、OCR识别、GUI操作等任务，适用于智能助手、内容分析、自动化工具等场景。",
+    "api_url": "http://192.168.3.136:7660",
+    "service_path": "/home/bairuowei/Qwen3-VL-Deployment",
+    "start_script": "start_qwen3_vl_service.sh",
+    "stop_script": "stop_qwen3_vl_service.sh",
+    "status": "abnormal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/Qwen3-VL-Deployment/qwen3_vl.log",
+    "command_details": "启动：./start_qwen3_vl_service.sh\n停止：./stop_qwen3_vl_service.sh\nWeb界面：http://192.168.3.136:7660\n功能：图像理解、视频分析、文本对话、代码生成\n模型：Qwen3-VL-8B-Instruct",
+    "ports": "7660",
+    "port": 7660,
+    "user_type": "bairuowei",
+    "gpu_id": 1,
+    "categories": [
+      "ai_chat",
+      "image_to_text"
+    ]
+  },
+  {
+    "id": 29,
+    "name": "HanziGen",
+    "description": "基于深度学习的汉字字形补全系统，显存需求约6GB，支持汉字字形生成、补全和修复功能。通过输入字符集可生成对应的汉字图像，适用于字体设计、古籍修复、汉字研究等场景。",
+    "api_url": "http://192.168.3.136:7740",
+    "service_path": "/home/bairuowei/HanziGen-Deployment",
+    "start_script": "start.sh",
+    "stop_script": "stop.sh",
+    "status": "abnormal",
+    "categories": [
+      "text_to_image"
+    ]
+  },
+  {
+    "id": 30,
+    "name": "VibeVoice",
+    "description": "表达性长形式多说话人对话音频生成模型，显存需求约8GB，支持最多4个不同说话人的对话生成，最长可生成90分钟音频。采用连续语音分词器和扩散模型架构，适用于播客制作、多角色有声内容、对话机器人等场景。",
+    "api_url": "http://192.168.3.136:7650",
+    "service_path": "/home/bairuowei/VibeVoice-Deployment",
+    "start_script": "scripts/start_vibevoice_fixed.sh",
+    "stop_script": "scripts/stop_vibevoice.sh",
+    "status": "abnormal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/VibeVoice-Deployment/logs/vibevoice.log",
+    "command_details": "启动：./scripts/start_vibevoice_fixed.sh\n停止：./scripts/stop_vibevoice.sh\nWeb界面：http://192.168.3.136:7650\n功能：多说话人对话音频生成、语音克隆、流式生成\n模型：VibeVoice-1.5B",
+    "ports": "7650",
+    "port": 7650,
+    "user_type": "bairuowei",
+    "categories": [
+      "text_to_audio"
+    ]
+  },
+  {
+    "id": 31,
+    "name": "Hallo",
+    "description": "AI唇形同步视频生成模型，显存需求约18GB，支持根据人物图片和音频文件生成高质量的唇形同步视频。采用扩散模型架构，结合面部特征提取和音频驱动技术，可生成自然流畅的说话视频，适用于数字人视频制作、虚拟主播、AI配音视频等场景。",
+    "api_url": "http://192.168.3.136:7640",
+    "service_path": "/home/bairuowei/hallo-deployment/hallo",
+    "start_script": "start_hallo.sh",
+    "stop_script": "stop.sh",
+    "status": "normal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/hallo-deployment/hallo/app.log",
+    "command_details": "启动：./start_hallo.sh\n停止：pkill -9 -f app_final_working.py\nWeb界面：http://192.168.3.136:7640\n功能：AI唇形同步、人物图片驱动、音频驱动视频生成\n模型：Hallo (Stable Diffusion + Motion Module + Audio Processor)",
+    "ports": "7640",
+    "port": 7640,
+    "user_type": "bairuowei",
+    "categories": [
+      "image_to_video"
+    ]
+  },
+  {
+    "id": 32,
+    "name": "DocStrange",
+    "description": "文档处理与格式转换模型，显存需求约2GB，支持PDF、DOCX、PPTX、XLSX、图片等多种格式的文档转换为Markdown、JSON、HTML、CSV等格式。基于7B参数模型的文档理解和高级OCR技术，可智能提取文档结构、表格数据、文本内容。🔒100%本地GPU处理，无需API调用，完全私密。适用于文档自动化处理、知识库构建、LLM数据预处理等场景。",
+    "api_url": "http://192.168.3.136:7630",
+    "service_path": "/home/bairuowei/docstrange_model",
+    "start_script": "start.sh",
+    "stop_script": "stop.sh",
+    "status": "abnormal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/docstrange_model/app.log",
+    "command_details": "启动：./start.sh\n停止：./stop.sh\nWeb界面：http://192.168.3.136:7630\n功能：Word文档真实内容提取、表格识别\n支持格式：Word文档(.docx, .doc)\n输出格式：Markdown、JSON、HTML、CSV\n特点：本地真实处理，无需认证",
+    "ports": 7630,
+    "port": 7630,
+    "user_type": "bairuowei",
+    "categories": [
+      "image_to_text"
+    ]
+  },
+  {
+    "id": 33,
+    "name": "MSST-WebUI",
+    "description": "音乐源分离训练WebUI平台，显存需求约8GB，支持音乐源分离、模型训练、音频处理等功能。基于PyTorch和Gradio构建，提供直观的Web界面进行音乐分离、人声提取、伴奏分离等操作，适用于音频后期制作、音乐分析、音频预处理等场景。",
+    "api_url": "http://192.168.3.136:7620",
+    "service_path": "/home/bairuowei/msst-webui",
+    "start_script": "start.sh",
+    "stop_script": "stop.sh",
+    "status": "normal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/msst-webui/msst-webui.log",
+    "command_details": "启动：./start.sh\n停止：./stop.sh\nWeb界面：http://192.168.3.136:7620\n功能：音乐源分离、模型训练、音频处理\n环境：msst-webui (Python 3.10)\nGPU：支持CUDA加速",
+    "ports": 7620,
+    "port": 7620,
+    "user_type": "bairuowei",
+    "categories": [
+      "text_to_audio"
+    ]
+  },
+  {
+    "id": 34,
+    "name": "UVR-WebUI",
+    "description": "基于深度学习的音频源分离工具，显存需求约4GB，支持人声和伴奏分离。使用Demucs引擎和Gradio Web界面，提供直观的音频分离操作，支持MP3、WAV、FLAC等格式，适用于音频后期制作、卡拉OK制作、音乐分析等场景。",
+    "api_url": "http://192.168.3.136:7610",
+    "service_path": "/home/bairuowei/UVR-Deployment/ultimatevocalremovergui",
+    "start_script": "start.sh",
+    "stop_script": "stop.sh",
+    "status": "abnormal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/UVR-Deployment/ultimatevocalremovergui/uvr_server.log",
+    "command_details": "启动：./start.sh\n停止：./stop.sh\nWeb界面：http://192.168.3.136:7610\n功能：音频源分离、人声提取、伴奏分离\n环境：uvr_env (Python 3.10)\n引擎：Demucs (Facebook AI Research)\n支持格式：MP3, WAV, FLAC, OGG, M4A",
+    "ports": 7610,
+    "port": 7610,
+    "user_type": "bairuowei",
+    "port_active": true,
+    "real_status": "running",
+    "gpu_usage": "0MB",
+    "gpu_percentage": "0%",
+    "categories": [
+      "text_to_audio"
+    ]
+  },
+  {
+    "id": 35,
+    "name": "DeepSeek-OCR",
+    "description": "多语言OCR文字识别模型，显存需求约12GB，支持文档、图片的高精度文字识别和提取。基于DeepSeek视觉语言模型，支持Free OCR、Markdown转换、图表解析、图像描述等多种识别模式，分辨率支持640×640 (100 tokens)和1024×1024 (256 tokens)。采用光学压缩技术，适用于文档数字化、OCR识别、表格提取等场景。",
+    "api_url": "http://192.168.3.136:7600",
+    "service_path": "/home/bairuowei/DeepSeek-OCR-Deployment",
+    "start_script": "start.sh",
+    "stop_script": "stop.sh",
+    "status": "abnormal",
+    "categories": [
+      "image_to_text"
+    ]
+  },
+  {
+    "id": 36,
+    "name": "AIPyApp",
+    "description": "AI驱动的Python执行环境，显存需求约1GB，集成大语言模型的交互式Python解释器。支持自然语言描述任务自动生成Python代码并执行，可用于数据处理、文件转换、网络请求、图像处理等各类Python任务。提供完整的Agent API服务，支持任务提交、状态查询、结果获取等功能，适用于自动化数据处理、AI辅助编程、智能任务执行等场景。",
+    "api_url": "http://192.168.3.136:7590",
+    "service_path": "/home/bairuowei/aipyapp-deployment",
+    "start_script": "bash start_aipyapp_agent.sh",
+    "stop_script": "stop.sh",
+    "status": "abnormal",
+    "has_web": false,
+    "log_path": "/home/bairuowei/aipyapp-deployment/agent.log",
+    "command_details": "启动：bash start_aipyapp_agent.sh 或 python start_agent_simple.py\n停止：./stop.sh\nAPI文档：http://192.168.3.136:7590/docs\n健康检查：http://192.168.3.136:7590/health\n功能：AI驱动Python执行、自然语言编程、数据处理自动化、任务管理API\n环境：aipyapp-env (Python 3.11)",
+    "ports": "7590",
+    "port": 7590,
+    "user_type": "bairuowei",
+    "categories": [
+      "ai_chat"
+    ]
+  },
+  {
+    "id": 37,
+    "name": "Stable-Diffusion-WebUI",
+    "description": "AI图像生成模型，显存需求约20GB，支持文生图(txt2img)、图生图(img2img)功能。基于Stable Diffusion v1.5模型，提供完整的WebUI界面，支持采样方法调节、CFG Scale、随机种子等高级参数控制，可精细化生成高质量AI图像，适用于AI绘画、插画创作、概念设计等场景。",
+    "api_url": "http://192.168.3.136:7000",
+    "service_path": "/home/bairuowei/stable-diffusion-webui-deployment",
+    "start_script": "start.sh",
+    "stop_script": "stop.sh",
+    "status": "abnormal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/stable-diffusion-webui-deployment/sd-webui.log",
+    "command_details": "启动：./start.sh\n停止：./stop.sh\nWeb界面：http://192.168.3.136:7000\n功能：文生图(txt2img)、图生图(img2img)、图片后处理、模型训练\n环境：sd-webui (Conda, Python 3.10.19)\n模型：Stable Diffusion v1.5 (4GB)\n扩展：中文本地化、Additional Networks",
+    "user_type": "bairuowei",
+    "port": 7000,
+    "ports": "7000",
+    "categories": [
+      "text_to_image",
+      "image_to_image",
+      "text_edit_image"
+    ]
+  },
+  {
+    "id": 38,
+    "name": "Qwen-Image-Edit-2509",
+    "description": "通义千问图像编辑模型（2025年9月版），模型已删除，gpu带不动\n",
+    "api_url": "http://192.168.3.136:7581",
+    "service_path": "/home/bairuowei/qwen-image-edit-2509",
+    "start_script": "start_multi_gpu.sh",
+    "stop_script": "stop.sh",
+    "status": "normal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/qwen-image-edit-2509/qwen-image-edit.log",
+    "command_details": "启动：./start_multi_gpu.sh\n停止：./stop.sh\nWeb界面：http://192.168.3.136:7580\n功能：图像编辑、多图编辑、人物/产品一致性、文本编辑、ControlNet支持\n环境：qwen_image_edit (Conda, Python 3.10.19)\n模型：Qwen/Qwen-Image-Edit-2509 (57.7GB)\n技术：MMDiT架构、bfloat16精度\n注意：此模型需要约40GB显存，使用device_map=balanced自动分配到两个GPU",
+    "ports": "7581",
+    "port": 7581,
+    "user_type": "bairuowei",
+    "categories": [
+      "image_to_image",
+      "text_edit_image"
+    ],
+    "port_active": true,
+    "real_status": "running",
+    "gpu_usage": "0MB",
+    "gpu_percentage": "0%"
+  },
+  {
+    "id": 39,
+    "name": "HunyuanImage-2.1",
+    "description": "（模型文件已删除）腾讯混元图像生成模型2.1版本，17B参数的扩散模型，支持2K分辨率(2048×2048)高质量图像生成。采用FP8量化技术，仅需24GB显存即可运行。支持多种长宽比（1:1, 16:9, 4:3等），提供Distilled快速版本（8步推理）和标准版（50步，质量更高）。内置Refiner模型提升图像细节，支持中英文提示词，在开源模型评测中达到商业模型水平，适用于AI绘画、概念设计、创意图像生成等场景。",
+    "api_url": "http://192.168.3.136:7580",
+    "service_path": "/home/bairuowei/HunyuanImage-2.1-Deployment/HunyuanImage-2.1",
+    "start_script": "start.sh",
+    "stop_script": "stop.sh",
+    "status": "abnormal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/HunyuanImage-2.1-Deployment/HunyuanImage-2.1/gradio_service.log",
+    "command_details": "启动：./start.sh\n停止：./stop.sh\nWeb界面：http://192.168.3.136:7580\n功能：文生图(txt2img)、2K高分辨率生成、多种长宽比支持、Prompt增强\n环境：hunyuan-image-2.1 (Conda, Python 3.10.19)\n模型：HunyuanImage-2.1 FP8量化版 (~50GB)\n技术：扩散Transformer、FP8量化、Refiner后处理\n支持分辨率：2048×2048(1:1)、2560×1536(16:9)、2304×1792(4:3)、1792×2304(3:4)、1536×2560(9:16)\n推理速度：Distilled版本8步约30秒，标准版50步约2-3分钟\n注意：首次加载模型需1-2分钟，建议使用详细的中英文描述获得最佳效果",
+    "ports": "7580",
+    "port": 7580,
+    "user_type": "bairuowei",
+    "categories": [
+      "text_to_image"
+    ]
+  },
+  {
+    "id": 40,
+    "name": "MaxKB智能客服平台",
+    "description": "基于大模型的企业级智能客服平台，支持RAG检索增强、工作流编排、多模型对接。内置Qwen3-8B客服模型，提供智能问答、知识库管理、应用编排等功能。显存需求约5GB，支持本地部署，数据安全可控。适用于智能客服、企业知识库、在线咨询等场景。支持零编码嵌入第三方系统，提供完整的API接口和Web界面。",
+    "api_url": "http://192.168.3.136:7550/",
+    "service_path": "/home/bairuowei/maxkb-deployment",
+    "start_script": "deploy.sh",
+    "stop_script": "stop.sh",
+    "status": "normal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/maxkb-deployment/logs",
+    "command_details": "启动：cd /home/bairuowei/maxkb-deployment && sudo ./deploy.sh\n停止：cd /home/bairuowei/maxkb-deployment && sudo docker-compose down\n重启：cd /home/bairuowei/maxkb-deployment && sudo docker-compose restart\nWeb界面：http://192.168.3.136:7550\n功能：智能问答(RAG)、知识库管理、应用编排、工作流引擎、多模型对接\n环境：Docker容器部署\n后端模型：Ollama (qwen3:8b, deepseek-r1:8b, gemma3:4b)\n数据库：PostgreSQL (内置)\n技术：Flask + Vue.js + Docker\n存储：data/logs/uploads 持久化卷\n账号：admin/MaxKB@123.. 或 wangjiaqi/wjqcool\n特性：RAG检索增强、Workflow编排、MCP工具调用、零编码嵌入、模型中立\nAPI文档：http://192.168.3.136:7550/api/docs\n嵌入代码：<script async defer src=\"http://192.168.3.136:7550/chat/api/embed?protocol=http&host=192.168.3.136:7550&token=bcd497f6169239a1\"></script>\n注意：首次启动需要1-2分钟初始化，支持实时对话、文档上传、向量化存储",
+    "ports": "7550",
+    "port": 7550,
+    "user_type": "bairuowei",
+    "categories": [
+      "ai_chat"
+    ],
+    "port_active": true,
+    "real_status": "running"
+  },
+  {
+    "id": 41,
+    "name": "Sentence-Transformers",
+    "description": "轻量级句子嵌入模型all-MiniLM-L6-v2，仅22.7M参数，显存需求约1GB。可将句子和段落映射到384维密集向量空间，用于语义搜索、文本聚类、句子相似度计算等任务。支持批量编码、相似度对比，在10亿+句子对上训练，速度极快（<10ms/句），支持中英文，适用于语义检索、问答匹配、推荐系统、重复检测等场景。",
+    "api_url": "http://192.168.3.136:7540",
+    "service_path": "/home/bairuowei/sentence-transformers-deployment",
+    "start_script": "start.sh",
+    "stop_script": "stop.sh",
+    "status": "normal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/sentence-transformers-deployment/gradio.log",
+    "command_details": "启动：./start.sh 或 python app.py\n停止：./stop.sh\n查看状态：./status.sh\nWeb界面：http://192.168.3.136:7540\n功能：句子编码(384维向量)、句子相似度计算、语义搜索\n环境：sentence-transformers-env (Conda, Python 3.10.19)\n模型：sentence-transformers/all-MiniLM-L6-v2 (22.7M参数)\n输出维度：384\n最大序列长度：256 tokens\n技术：MiniLM-L6 + Mean Pooling\n应用场景：语义搜索、文本聚类、问答匹配、推荐系统、重复检测\n性能：GPU加速 <10ms/句，CPU模式 ~50ms/句\n训练数据：10亿+句子对（Reddit、S2ORC、WikiAnswers等）",
+    "ports": "7540",
+    "port": 7540,
+    "user_type": "bairuowei",
+    "categories": [
+      "ai_chat",
+      "image_to_text"
+    ],
+    "port_active": true,
+    "real_status": "running"
+  },
+  {
+    "id": 42,
+    "name": "Anime-Llasa-3B-Captions",
+    "description": "动漫角色语音合成模型，3B参数，显存需求约8GB，支持通过元数据精细控制语音情感、语速、音调等特征。基于Llama-3.2微调，可生成高质量的动漫风格语音。支持情感标签（愤怒/悲伤/快乐/严肃）、说话人配置、语速调节、韵律控制等。支持参考音频克隆（最大15秒）。采用Gemini 2.5 Pro生成的详细音频元数据训练，提供精细化语音控制。适用于动漫配音、有声读物、角色语音生成等场景。",
+    "api_url": "http://192.168.3.136:7510",
+    "service_path": "/home/bairuowei/bairuowei/Anime-Llasa-3B-Captions",
+    "start_script": "start.sh",
+    "stop_script": "stop.sh",
+    "status": "abnormal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/bairuowei/Anime-Llasa-3B-Captions/app.log",
+    "command_details": "启动：./start.sh\n停止：./stop.sh\nWeb界面：http://192.168.3.136:7510\n功能：日语TTS语音合成、元数据控制、参考音频克隆\n环境：anime_llasa_3b (Conda, Python 3.12)\n模型：NandemoGHS/Anime-Llasa-3B-Captions (6.5GB) + XCodec2-44.1kHz (3.1GB)\n技术：Llama-3.2-3B微调、Gemini 2.5 Pro元数据、44.1kHz音频\n控制参数：caption(必填)、emotion、profile、mood、speed、prosody、pitch_timbre、style\n支持情感：angry、sad、happy、serious\n参考音频：最大15秒，自动单声道转换\n输出格式：44.1kHz WAV\n特点：动漫风格语音、精细化控制、参考音频克隆\n注意：首次加载模型需1-2分钟，推荐使用详细的日文caption获得最佳效果",
+    "ports": "7510",
+    "port": 7510,
+    "user_type": "bairuowei",
+    "categories": [
+      "text_to_audio"
+    ],
+    "port_active": true,
+    "real_status": "running",
+    "gpu_usage": "0MB",
+    "gpu_percentage": "0%"
+  },
+  {
+    "id": 43,
+    "name": "Dia-1.6B",
+    "description": "Nari文本转语音模型，1.6B参数，显存需求约4GB，支持高质量多说话人TTS语音合成。基于Mistral-7B和DAC音频编解码器，支持最多10个不同说话人标记([S1]-[S10])，可通过音频提示进行语音克隆(voice cloning)。采用Classifier-Free Guidance和Top-P采样技术，提供精细化的语音生成控制。支持44.1kHz高采样率输出，适用于多角色对话生成、有声读物、语音助手等场景。",
+    "api_url": "http://192.168.3.136:7520",
+    "service_path": "/home/bairuowei/dia-1.6b/dia",
+    "start_script": "run_dia_gpu1.sh",
+    "stop_script": "stop.sh",
+    "status": "abnormal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/dia-1.6b/dia/service_gpu1.log",
+    "command_details": "启动：bash run_dia_gpu1.sh（GPU 1高速版）\n停止：pkill -f 'dia_env.*app.py'\nWeb界面：http://192.168.3.136:7520\n功能：文本转语音(TTS)、多说话人合成、语音克隆(Voice Cloning)\n环境：dia_env (Conda, Python 3.10)\n模型：nari-labs/Dia-1.6B-0626 (3.2GB) + DAC编解码器 (1GB)\nGPU：GPU 1（避免资源竞争）\n技术：Mistral-7B base + DAC 44.1kHz + CFG + Top-P采样\n控制参数：CFG Scale(3.5)、Temperature(1.6)、Top P(0.92)、Max New Tokens、Speed Factor\n说话人：支持 [S1]-[S10] 10个说话人标记\n音频克隆：支持参考音频(需提供对应文本)\n输出格式：44.1kHz WAV\n生成速度：10-20秒（GPU 1独占）\n特点：多说话人、高质量语音、语音克隆、参数可调\n注意：仅支持英文，建议使用简短对话(2-3句)获得最佳效果",
+    "ports": "7520",
+    "port": 7520,
+    "user_type": "bairuowei",
+    "categories": [
+      "text_to_audio"
+    ]
+  },
+  {
+    "id": 44,
+    "name": "Higgs-Audio-v2",
+    "description": "Boson AI开源的强大文本转语音模型，3.6B LLM + 2.2B audio adapter，显存需求约24GB。基于1000万小时音频数据预训练，支持零样本语音克隆、多语言(中英文等)、多说话人对话生成、情感表达控制。在EmergentTTS-Eval情感测试中达到75.71%胜率，超越gpt-4o-mini-tts。支持声音克隆(voice cloning)、跨语言语音合成、实验性哼唱生成和背景音乐叠加。采用自研DualFFN架构和统一音频分词器，输出高质量自然语音，适用于有声内容制作、智能语音助手、多角色对话、创意音频生成等场景。",
+    "api_url": "http://192.168.3.136:7500",
+    "service_path": "/home/bairuowei/higgs-audio-v2",
+    "start_script": "start_web_ui_gpu1.sh",
+    "stop_script": "stop.sh",
+    "status": "abnormal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/higgs-audio-v2/web_ui.log",
+    "command_details": "启动：bash start_web_ui.sh（自动激活higgs_audio_env环境）\n停止：pkill -f 'higgs_audio_env.*web_ui.py'\nWeb界面：http://192.168.3.136:7500\n功能：文本转语音(TTS)、零样本语音克隆、多说话人对话、情感控制\n环境：higgs_audio_env (Conda, Python 3.10)\n模型：bosonai/higgs-audio-v2-generation-3B-base (3.6B LLM + 2.2B adapter ≈ 12GB)\nGPU：支持双GPU并行（2x RTX 4090）\n技术：DualFFN架构 + 统一音频分词器 + 1000万小时预训练数据\n控制参数：Temperature(0.1-1.5)、Seed(随机种子)、Max New Tokens(2048)\n说话人：支持 [SPEAKER0]、[SPEAKER1] 等多说话人标记，自动分配声音\n音频克隆：支持上传参考音频进行零样本声音克隆\n输出格式：高质量WAV (采样率由模型决定)\n生成速度：GPU加速，短文本几秒，长文本1-3分钟\n特点：表达力强、情感丰富、多语言、零样本克隆、多说话人对话\n性能：EmergentTTS-Eval情感测试75.71%胜率，ESD SIM 86.13\n注意：首次运行自动下载模型(约12GB)，需5-15分钟",
+    "ports": "7500",
+    "port": 7500,
+    "user_type": "bairuowei",
+    "categories": [
+      "text_to_audio"
+    ]
+  },
+  {
+    "id": 45,
+    "name": "LongCat-Video",
+    "description": "（NAS备份）美团开源视频生成模型，显存需求约 27-35GB，支持文本生成视频(T2V)、图片生成视频(I2V)、视频续写(VC)等多种模式，13.6B Dense架构，支持长视频生成和交互式视频生成，适用于创意视频制作、广告素材生成等场景。",
+    "api_url": "http://192.168.3.136:7480",
+    "service_path": "/home/bairuowei/LongCat-Video-Deployment",
+    "start_script": "start_longcat.sh",
+    "stop_script": "stop_longcat.sh",
+    "status": "abnormal",
+    "categories": [
+      "text_to_video",
+      "image_to_video",
+      "video_to_video"
+    ]
+  },
+  {
+    "id": 46,
+    "name": "InternVideo2.5",
+    "description": "视频多模态大模型，显存需求约9GB，集成长视频理解（最多10000帧）能力。支持视频对话交互、细粒度时空感知、视频内容问答、多轮对话。模型基于InternVL2.5架构，具备强大的视频内容理解、描述生成和问题回答能力，适用于视频内容分析、视频问答系统、智能视频助手等场景。",
+    "api_url": "http://192.168.3.136:7470",
+    "service_path": "/home/bairuowei/InternVideo2.5",
+    "start_script": "start_web.sh",
+    "stop_script": "stop_web.sh",
+    "status": "abnormal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/InternVideo2.5/logs/gradio.log",
+    "command_details": "启动：./start_web.sh\n停止：./stop_web.sh\nWeb界面：http://192.168.3.136:7470\n功能：视频理解、多轮对话、视频问答、长视频分析\n模型：InternVideo2_5_Chat_8B",
+    "ports": "7470",
+    "port": 7470,
+    "user_type": "bairuowei",
+    "gpu_id": 0,
+    "categories": [
+      "ai_chat",
+      "video_to_text"
+    ]
+  },
+  {
+    "id": 47,
+    "name": "SoulX-Podcast",
+    "description": "播客音频生成模型，1.7B参数，显存需求约4-8GB，支持长对话式、多轮多说话人播客生成。集成副语言控制（笑声、叹气等）增强自然度，支持普通话、英语及中文方言（四川话、河南话、粤语）。提供零样本语音克隆能力，可基于提示音频生成个性化语音。采用Flow-based架构和HiFTGAN声码器，生成高保真度自然语音，实时因子约0.1-0.3（RTX 4090）。适用于播客节目制作、多人对话生成、有声内容创作、方言语音合成等场景。",
+    "api_url": "http://192.168.3.136:7460",
+    "service_path": "/home/bairuowei/SoulX-Podcast",
+    "start_script": "start_service.sh",
+    "stop_script": "stop_service.sh",
+    "status": "abnormal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/SoulX-Podcast/webui.log",
+    "command_details": "启动：./start_webui.sh 或 python webui.py --model_path pretrained_models/SoulX-Podcast-1.7B\n停止：pkill -f 'webui.py.*SoulX-Podcast'\nWeb界面：http://192.168.3.136:7460\n功能：播客音频生成、多人对话、零样本克隆、方言合成、副语言控制\n环境：soulxpodcast_env (Conda, Python 3.11)\n模型：Soul-AILab/SoulX-Podcast-1.7B (5.4GB)\n技术：Flow-based + HiFTGAN + Transformer LLM\n支持语言：普通话、英语、四川话、河南话、粤语\n副语言：笑声、叹气、停顿等情感表达\n语音克隆：支持零样本克隆（提供参考音频）\n输出格式：高质量WAV音频\n推理速度：实时因子0.1-0.3（RTX 4090）\n特点：长对话生成、多说话人、方言支持、自然情感表达\n注意：首次加载模型需1-2分钟，推荐使用详细文本提示获得最佳效果",
+    "ports": "7460",
+    "port": 7460,
+    "user_type": "bairuowei",
+    "categories": [
+      "text_to_audio",
+      "audio_generation",
+      "voice_cloning"
+    ],
+    "gpu_id": 1
+  },
+  {
+    "id": 48,
+    "name": "BEN2-BackgroundRemove",
+    "description": "BEN2 (Background Erase Network) 背景移除模型，显存需求约 2-4GB，基于 Confidence Guided Matting (CGM) 技术提供高质量前景分割能力。支持高分辨率图像（包括 4K），精细处理头发和边缘细节，支持单张和批量图像处理。采用 MVANet + Refiner 架构，在 DIS5k 数据集上训练，提供精细化边缘优化选项。RTX 4090 推理速度：512x512 约 0.1-0.5秒，1024x1024 约 0.5-1秒，4K 约 2-4秒。适用于人像抠图、产品图背景移除、电商图片处理、内容创作等场景。",
+    "api_url": "http://192.168.3.136:7420",
+    "service_path": "/home/bairuowei/BEN2-Deployment/BEN2",
+    "start_script": "start.sh",
+    "stop_script": "stop.sh",
+    "status": "normal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/BEN2-Deployment/logs",
+    "command_details": "启动：./start_web_with_log.sh 或 conda run -n ben2_env python gradio_web.py\n停止：pkill -f 'gradio_web.py' 或 Ctrl+C\nWeb界面：http://192.168.3.136:7420\n功能：单张/批量背景移除、精细化边缘处理、高分辨率支持\n环境：ben2_env (Conda, Python 3.10.19)\n模型：BEN2_Base (1082MB)\n技术：Confidence Guided Matting + MVANet\n支持分辨率：任意分辨率（包括4K）\n输出格式：PNG with alpha channel (RGBA)\n推理速度：RTX 4090 - 512x512(0.1-0.5s), 1024x1024(0.5-1s), 4K(2-4s)\n特点：精细头发边缘、高质量抠图、批量处理\n批量限制：建议每批不超过3张（GPU内存优化）\n精细化选项：可选边缘精细化处理（增加处理时间但提升质量）\n官方资源：GitHub - PramaLLC/BEN2, HuggingFace - PramaLLC/BEN2\n注意：模型已本地化存储，不使用缓存目录",
+    "ports": "7420",
+    "port": 7420,
+    "user_type": "bairuowei",
+    "categories": [
+      "image_to_image",
+      "image_processing"
+    ],
+    "gpu_id": 0
+  },
+  {
+    "id": 49,
+    "name": "PP-MattingV2",
+    "description": "PP-MattingV2 (STDC1-512) 人像抠图模型，显存需求约 2-3GB，基于 PaddlePaddle 的高性能图像抠图模型。支持高质量人像前景分割和背景替换，采用 STDC (Short-Term Dense Concatenate) 轻量化网络架构，在保持高精度的同时提供超高推理速度。性能指标：SAD=40.59, MSE=0.0038，RTX 4090 推理速度约 150-200 FPS (5-10ms/张)，512x512 分辨率。支持实时抠图、背景颜色替换（绿/蓝/红/白/黑屏）、Alpha通道输出。适用于人像抠图、证件照制作、电商图片处理、视频会议背景替换、直播背景处理、内容创作等场景。",
+    "api_url": "http://192.168.3.136:7400",
+    "service_path": "/home/bairuowei/bairuowei/ppmattingv2_model/Matting",
+    "start_script": "../../start_ppmattingv2_web_daemon.sh",
+    "stop_script": "../../stop_ppmattingv2_web.sh",
+    "status": "abnormal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/bairuowei/gradio_inference_fixed.log",
+    "command_details": "启动：cd ~/bairuowei && ./start_ppmattingv2_web.sh 或 conda run -n ppmattingv2_env python gradio_app_inference_fixed.py\n停止：pkill -f gradio_app_inference_fixed 或 Ctrl+C\nWeb界面：http://192.168.3.136:7400\n功能：高质量人像抠图、背景替换、Alpha通道输出、实时处理\n环境：ppmattingv2_env (Conda, Python 3.8)\n模型：PP-MattingV2 STDC1-512 (35MB Inference Model)\n技术：PaddleInference + STDC轻量化网络\n支持分辨率：512x512 (可自动缩放任意输入)\n输出：Alpha通道、前景图、背景替换合成图\n推理速度：RTX 4090 - 150-200 FPS (5-10ms/张)\n精度指标：SAD=40.59, MSE=0.0038, Grad=20.20, Conn=36.93\n特点：超高速度、轻量级模型、GPU加速、CPU fallback、实时处理\n背景选项：绿屏、蓝屏、红屏、白屏、黑屏\n框架：PaddlePaddle 2.5.2 + Gradio 4.44.1\n官方资源：PaddleSeg/Matting - PP-MattingV2\n错误处理：GPU初始化失败自动切换CPU、增强错误日志\n适用场景：人像抠图、证件照、电商图片、直播背景、视频会议\n注意：模型文件本地化存储，首次推理需GPU预热(1-2秒)，后续推理极快",
+    "ports": "7400",
+    "port": 7400,
+    "user_type": "bairuowei",
+    "categories": [
+      "image_to_image",
+      "image_processing"
+    ],
+    "gpu_id": 0
+  },
+  {
+    "id": 50,
+    "name": "MoodNet",
+    "description": "MoodNet图像情绪分类系统，基于CNN的轻量级模型，显存需求约2GB，支持图像情绪识别（快乐/抑郁）。模型参数约47万，测试准确率76.81%，采用灰度图像处理降低计算成本。提供Gradio Web界面，支持图像上传、自动预测、置信度显示。适用于情绪识别研究、心理健康辅助分析、教育演示等场景。注意：仅供研究演示，不作为临床诊断依据。",
+    "api_url": "http://192.168.3.136:7410",
+    "service_path": "/home/bairuowei/MoodNet-Deployment",
+    "start_script": "start_web.sh",
+    "stop_script": "stop_web.sh",
+    "status": "abnormal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/MoodNet-Deployment/web_service.log",
+    "command_details": "启动：./start_web.sh 或 conda run -n moodnet_env python gradio_app.py\n停止：./stop_web.sh 或 pkill -f gradio_app\nWeb界面：http://192.168.3.136:7410\n功能：图像情绪分类（快乐/抑郁）、置信度计算、实时预测\n环境：moodnet_env (Conda, Python 3.10.19)\n模型：MoodNet CNN (470K参数, 5.5MB)\n技术：TensorFlow 2.15 + Keras + OpenCV\n输入：256x256灰度图像\n输出：情绪分类（快乐/抑郁）+ 置信度\n数据集：690张图像（359快乐 + 331抑郁）\n性能：测试准确率76.81%、精确率72.73%、召回率88.89%\n推理速度：<100ms/图像 (CPU)\n特点：轻量级、快速推理、用户友好界面\n适用场景：情绪识别研究、教育演示、心理健康辅助\n免责声明：仅供研究演示，不作为临床诊断依据",
+    "ports": "7410",
+    "port": 7410,
+    "user_type": "bairuowei",
+    "categories": [
+      "image_to_text",
+      "ai_chat"
+    ],
+    "port_active": true,
+    "real_status": "running"
+  },
+  {
+    "id": 51,
+    "name": "MatAnyone",
+    "description": "MatAnyone视频抠图模型，CVPR 2025，显存需求约8-16GB，基于内存传播的稳定视频抠图框架。支持目标分配、高质量人像视频前景分割，在核心区域语义和精细边界细节上都有稳定表现。集成SAM交互式分割能力，支持点击或框选目标。处理速度：720p实时或接近实时，1080p约2-5秒/帧。适用于视频抠图、人像分割、电影后期制作、绿幕替代、视频特效等场景。",
+    "api_url": "http://192.168.3.136:7390",
+    "service_path": "/home/bairuowei/MatAnyone-Deployment/MatAnyone",
+    "start_script": "start_gradio_daemon.sh",
+    "stop_script": "stop_gradio.sh",
+    "status": "normal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/MatAnyone-Deployment/MatAnyone/gradio_startup.log",
+    "command_details": "启动：./start_gradio.sh 或 conda run -n matanyone python hugging_face/app.py\n停止：pkill -f 'python app.py' (MatAnyone相关)\nWeb界面：http://192.168.3.136:7390\n功能：视频抠图、人像分割、前景提取、Alpha蒙版生成、交互式分割\n环境：matanyone (Conda, Python 3.8.20)\n模型：MatAnyone v1.0.0 (135MB) + SAM vit_h (2.4GB)\n技术：内存传播 + SAM交互式分割 + ResNet特征提取\n支持格式：.mp4, .mov, .avi (视频), .jpg, .png (图像)\n支持分辨率：720p-4K (建议1080p以下获得最佳速度)\n输出：前景视频/图像 + Alpha蒙版\n推理速度：RTX 4090 - 720p实时, 1080p(2-5s/帧), 4K较慢建议降采样\n特点：稳定内存传播、精细边界细节、目标分配、交互式分割\n交互方式：SAM点击/框选目标 + 多目标支持\n框架：PyTorch 2.4.1 + Gradio 4.31.0 + Segment Anything\n官方资源：GitHub - pq-yang/MatAnyone, CVPR 2025论文\n缓存配置：模型存储于项目目录(pretrained_models/, torch_cache/, hf_cache/)\n适用场景：视频抠图、人像分割、电影后期、绿幕替代、内容创作\n注意：首次启动需加载模型(约30秒)，长视频处理耗时，建议逐帧或分段处理",
+    "ports": "7390",
+    "port": 7390,
+    "user_type": "bairuowei",
+    "categories": [
+      "video_to_video",
+      "image_to_image",
+      "video_processing"
+    ],
+    "gpu_id": 0,
+    "port_active": true,
+    "real_status": "running"
+  },
+  {
+    "id": 50,
+    "name": "MODNet",
+    "description": "MODNet 人像抠图模型，显存需求约 1-2GB，基于 rembg + U2Net ONNX 技术提供高质量人像背景移除能力。支持高分辨率图像处理（最大 3000px），精细处理人像边缘和头发细节，支持单张图像实时处理和批量处理。采用 U2Net 深度学习架构，提供 AI 智能人像分割和自动背景移除功能，输出透明背景 PNG 图片。RTX 4090/CPU 推理速度：500x500 约 1.5秒，1000x1000 约 3秒，2000x2000 约 8秒。支持上传图片、摄像头拍照、实时对比预览、一键下载等功能。适用于人像抠图、证件照背景替换、电商产品图处理、设计素材制作、内容创作等场景。",
+    "api_url": "http://192.168.3.136:7380",
+    "service_path": "/home/bairuowei/MODNet-Deployment",
+    "start_script": "start_v2_daemon.sh",
+    "stop_script": "stop_v2.sh",
+    "status": "normal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/MODNet-Deployment/app_v2.log",
+    "command_details": "启动：./start_v2.sh 或 conda run -n modnet_env python app_v2.py\n停止：./stop.sh 或 pkill -f 'python app_v2.py'\nWeb界面：http://192.168.3.136:7380\n功能：人像背景移除、透明PNG输出、实时对比预览、摄像头拍照\n环境：modnet_env (Conda, Python 3.10.19)\n模型：U2Net ONNX (168MB)\n技术：rembg + U2Net + ONNX Runtime\n支持分辨率：任意分辨率（建议不超过3000px）\n输出格式：PNG with alpha channel (RGBA)\n推理速度：500x500(1.5s), 1000x1000(3s), 2000x2000(8s)\n特点：精细边缘处理、高质量抠图、实时预览、摄像头支持\n支持格式：JPG, PNG, BMP, WEBP, TIFF\n框架：Gradio 5.49.1 + PyTorch 2.9.0\n官方资源：HuggingFace - Xenova/modnet, rembg库\n注意：模型已本地化存储于 /home/bairuowei/MODNet-Deployment/models/modnet/\n适用场景：人像抠图、证件照制作、电商图片、设计素材、内容创作\n局域网访问：已启用，支持多设备访问",
+    "ports": "7380",
+    "port": 7380,
+    "user_type": "bairuowei",
+    "categories": [
+      "image_to_image",
+      "image_processing"
+    ],
+    "gpu_id": 0,
+    "port_active": true,
+    "real_status": "running"
+  },
+  {
+    "id": 52,
+    "name": "FunClip",
+    "description": "开源精准的视频切片工具，集成阿里巴巴FunASR Paraformer系列模型，支持语音识别、说话人识别、视频裁剪、字幕生成等功能。显存需求约5GB，可通过文本片段或说话人ID裁剪视频片段，支持热词定制、LLM智能裁剪，适用于视频剪辑、字幕制作、自媒体内容创作等场景。",
+    "api_url": "http://192.168.3.136:7370",
+    "service_path": "/home/bairuowei/FunClip-Deployment",
+    "start_script": "start_funclip.sh",
+    "stop_script": "stop.sh",
+    "status": "abnormal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/FunClip-Deployment/FunClip/funclip.log",
+    "command_details": "启动：cd /home/bairuowei/FunClip-Deployment && ./start_funclip.sh\n停止：pkill -f 'launch.py'\nWeb界面：http://192.168.3.136:7370\n功能：视频/音频语音识别、说话人识别、视频裁剪、SRT字幕生成、LLM智能裁剪、热词定制\n环境：funclip_env (Conda, Python 3.10)\n模型：Paraformer-Large ASR (944MB), VAD, 标点恢复, 说话人识别 (共1.3GB)\n技术：FunASR + Gradio + MoviePy\n支持格式：MP4, AVI, MOV, WAV, MP3\n推理速度：实时语音识别，视频处理速度取决于视频长度\n特点：精准时间戳预测、多说话人区分、自由段落裁剪、热词增强识别\n支持语言：中文、英文\n框架：Gradio 5.49.1 + PyTorch 2.9.0 + FunASR 1.2.7\n官方资源：GitHub - alibaba-damo-academy/FunClip, ModelScope\n注意：模型已本地化存储于 /home/bairuowei/FunClip-Deployment/models/\n适用场景：视频剪辑、字幕制作、自媒体内容创作、会议录音整理、播客剪辑\n局域网访问：已启用，支持多设备访问",
+    "ports": "7370",
+    "port": 7370,
+    "user_type": "bairuowei",
+    "categories": [
+      "video_processing",
+      "audio_processing",
+      "speech_recognition"
+    ],
+    "gpu_id": 0,
+    "port_active": true,
+    "real_status": "running"
+  },
+  {
+    "id": 53,
+    "name": "NUWAX",
+    "description": "AI 智能体编排平台，支持创建和管理多种 AI 智能体，包括知识库管理、工作流编排、对话机器人等功能。可接入多种大模型（GPT、Claude、国产模型等），提供完整的智能体开发和部署能力，适用于智能客服、文档助手、数据分析等场景。",
+    "api_url": "http://192.168.3.136:7360",
+    "service_path": "/home/bairuowei/nuwax_deploy",
+    "start_script": "start.sh",
+    "stop_script": "stop.sh",
+    "status": "normal",
+    "categories": [
+      "ai_chat"
+    ],
+    "port": 7360
+  },
+  {
+    "id": 54,
+    "name": "smart-excalidraw",
+    "description": "智能绘图应用，显存需求约1-2GB，支持用自然语言绘制专业图表。基于AI大语言模型理解需求，生成结构清晰、布局合理的专业级图表、流程图、架构图、信息图等。采用独创连接算法，支持多种图表类型和样式定制。提供完整的Web界面，支持实时编辑和导出。适用于技术架构设计、流程图制作、思维导图、业务流程图、UML图表等场景。",
+    "api_url": "http://192.168.3.136:7350",
+    "service_path": "/home/bairuowei/smart-excalidraw",
+    "start_script": "start.sh",
+    "stop_script": "stop.sh",
+    "status": "normal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/smart-excalidraw/app.log",
+    "command_details": "启动：./start.sh\n停止：./stop.sh\nWeb界面：http://192.168.3.136:7350\n功能：自然语言绘图、流程图、架构图、UML图、思维导图\n环境：Node.js + Next.js\n技术：AI大语言模型 + Excalidraw\n特点：自然语言描述、专业级图表、实时编辑、多种导出格式\n适用场景：技术架构设计、流程图制作、业务流程、UML图表",
+    "ports": "7350",
+    "port": 7350,
+    "user_type": "bairuowei",
+    "categories": [
+      "ai_chat",
+      "text_to_image",
+      "other"
+    ]
+  },
+  {
+    "id": 55,
+    "name": "SkyReels-V2",
+    "description": "无限长度视频生成模型，1.3B参数，显存需求约15GB，基于Diffusion Forcing架构支持文本生成视频(T2V)和图片生成视频(I2V)。支持生成4-30秒高质量视频(540P@24fps)，在SkyReels-Bench评测中达到SOTA性能：指令遵循3.15/4.0、视觉质量3.34/4.0、一致性3.35/4.0。采用offload模式优化显存，适用于创意视频制作、短视频生成、动态内容创作等场景。",
+    "api_url": "http://192.168.3.136:7340",
+    "service_path": "/home/bairuowei/SkyReels-V2",
+    "start_script": "start.sh",
+    "stop_script": "stop.sh",
+    "status": "abnormal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/SkyReels-V2/outputs",
+    "command_details": "启动：cd /home/bairuowei/SkyReels-V2 && ./start_web.sh\n停止：pkill -f app_gradio.py\nWeb界面：http://192.168.3.136:7340\n功能：文本生成视频(T2V)、图片生成视频(I2V)、长视频生成(4-30秒)\n环境：skyreels_v2 (Conda, Python 3.10)\n模型：SkyReels-V2-DF-1.3B-540P (17GB)\nGPU：GPU 1 (RTX 4090)\n技术：Diffusion Forcing + Offload优化\n分辨率：544×960 (540P)\n帧率：24fps\n支持长度：97帧(4秒), 257帧(10秒), 377帧(15秒), 737帧(30秒)\n推理速度：10秒视频约3-5分钟\n性能指标：Instruction Adherence 3.15/4.0, Visual Quality 3.34/4.0, Consistency 3.35/4.0\n特点：SOTA开源性能、无限长度支持、高质量生成、显存优化\n适用场景：创意视频制作、短视频生成、动态内容创作、概念验证\n注意：首次生成需加载模型(1-2分钟)，建议使用英文Prompt获得最佳效果",
+    "ports": "7340",
+    "port": 7340,
+    "user_type": "bairuowei",
+    "categories": [
+      "text_to_video",
+      "image_to_video"
+    ],
+    "gpu_id": 1,
+    "port_active": true,
+    "real_status": "running"
+  },
+  {
+    "id": 56,
+    "name": "Fogsight",
+    "description": "Fogsight 动画引擎：输入主题生成叙事完整的卡通/科普动画，含中英字幕与模板化编排。",
+    "api_url": "http://192.168.3.136:7330",
+    "service_path": "/home/bairuowei/fogsight_model/fogsight",
+    "start_script": "nohup ~/fogsight_model/run_fogsight.sh > ~/fogsight_model/fogsight_server.log 2>&1 &",
+    "stop_script": "pkill -f start_fogsight.py",
+    "status": "normal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/fogsight_model/fogsight_server.log",
+    "command_details": "启动：nohup ~/fogsight_model/run_fogsight.sh &\n停止：pkill -f start_fogsight.py\nWeb：/ (端口7330)",
+    "ports": "7330",
+    "port": 7330,
+    "user_type": "bairuowei",
+    "categories": [
+      "ai_chat",
+      "text_to_video"
+    ]
+  },
+  {
+    "id": 57,
+    "name": "Whisper-ASR",
+    "description": "Whisper 通用语音识别/翻译模型，基于 openai/whisper 官方实现并集成 Gradio Web 界面，可在浏览器上传音频完成多语种转录或翻译，支持模型/任务/语言/温度等参数切换。部署于独立 Conda 环境并将模型权重落地到 /home/bairuowei/whisper-deployment/models，显存需求 1-10GB (随模型大小变化)，适用于会议转录、字幕生成、多语种语音理解等场景。",
+    "api_url": "http://192.168.3.136:7300",
+    "service_path": "/home/bairuowei/whisper-deployment",
+    "start_script": "start_gradio.sh",
+    "stop_script": "stop_gradio.sh",
+    "status": "abnormal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/whisper-deployment/logs/gradio_web.log",
+    "command_details": "启动：cd /home/bairuowei/whisper-deployment && ./start_gradio.sh（自动激活独立 Conda 环境并在 7300 端口运行 Gradio 界面）\n停止：./stop_gradio.sh 或 pkill -f gradio_app.py\nWeb 界面：http://192.168.3.136:7300，可在局域网内访问\n功能：多语种语音转写、语音翻译、语言检测，支持选择 tiny/base/small/medium/large/turbo 模型并显示时间戳\n模型缓存：/home/bairuowei/whisper-deployment/models（满足“模型不落缓存”要求）\n环境：whisper-deployment/conda-env (Python 3.10 + PyTorch 2.9.1 + Gradio 5.49.1)\n依赖：已安装 ffmpeg，首次切换模型自动下载权重\n说明：后台日志位于 logs/gradio_web.log，可配合 start/stop 脚本守护运行",
+    "ports": "7300",
+    "port": 7300,
+    "user_type": "bairuowei",
+    "categories": [
+      "speech_recognition",
+      "audio_processing",
+      "ai_chat"
+    ],
+    "gpu_id": 0
+  },
+  {
+    "id": 58,
+    "name": "LLaMA-Factory",
+    "description": "统一高效微调100+大语言模型和视觉语言模型的平台。支持LoRA、QLoRA等多种微调方法，适用于模型训练、推理和导出。特别适合私人定制客服、对话系统等场景。实际部署中占用GPU显存约10-15GB（使用量化），支持中文优化的Qwen2.5-7B-Instruct等模型。",
+    "api_url": "http://192.168.3.136:7290",
+    "service_path": "/home/bairuowei/LLaMA-Factory-Deployment",
+    "start_script": "start_webui.sh",
+    "stop_script": "stop_webui.sh",
+    "status": "abnormal",
+    "categories": [
+      "text_generation",
+      "model_training"
+    ]
+  },
+  {
+    "id": 59,
+    "name": "LabelStudio",
+    "description": "数据标注平台",
+    "api_url": "http://192.168.3.136:7270",
+    "service_path": "/home/bairuowei/LabelStudio-Deployment",
+    "start_script": "start_label_studio.sh",
+    "stop_script": "stop_label_studio.sh",
+    "status": "abnormal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/LabelStudio-Deployment/logs",
+    "command_details": "启动：./start_label_studio.sh\n停止：./stop_label_studio.sh\n检查环境：./check_env.sh\n测试部署：./test_deployment.sh",
+    "ports": "7270"
+  },
+  {
+    "id": 60,
+    "name": "Agent-S",
+    "description": "Agent-S 智能计算机操作代理，基于 Agent Computer Interface (ACI) 实现自主计算机交互。支持桌面操作、任务执行、屏幕理解等功能，采用 UI-TARS-1.5-7B 作为 Grounding 模型（约18GB显存），提供 Gradio Web 界面进行交互式操作。",
+    "api_url": "http://192.168.3.136:7250",
+    "service_path": "/home/bairuowei/agent_s_deployment",
+    "start_script": "start.sh",
+    "stop_script": "stop.sh",
+    "status": "abnormal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/agent_s_deployment/logs",
+    "command_details": "启动：./manage.sh start-all\n停止：./manage.sh stop-all\n查看状态：./manage.sh status\n查看日志：./manage.sh logs gradio",
+    "ports": "7250, 7255",
+    "categories": [
+      "ai_chat"
+    ]
+  },
+  {
+    "id": 61,
+    "name": "Step-Audio-EditX",
+    "description": "Step-Audio-EditX 是阶跃星辰推出的 3B 参数音频编辑模型，专注于表现力强且支持迭代编辑的音频生成。支持零样本语音克隆（中文、英文、粤语、四川话），情感和语音风格编辑（愤怒、快乐、悲伤、耳语等），以及副语言特征编辑（笑声、呼吸声、叹气等）。显存需求约 32GB，适用于专业音频内容创作、配音、有声读物等场景。",
+    "api_url": "http://192.168.3.136:7240",
+    "service_path": "/home/bairuowei/Step-Audio-EditX-deployment/Step-Audio-EditX-main",
+    "start_script": "start_background.sh",
+    "stop_script": "stop.sh",
+    "status": "abnormal",
+    "categories": [
+      "text_to_audio",
+      "audio_processing"
+    ],
+    "gpu_id": 0,
+    "port": 7240,
+    "has_web": true,
+    "log_path": "/home/bairuowei/Step-Audio-EditX-deployment/Step-Audio-EditX-main/logs/stepaudio_*.log",
+    "command_details": "启动命令：./start_background.sh\n停止命令：./stop.sh\n状态检查：./status.sh\n查看日志：tail -f logs/stepaudio_*.log",
+    "features": [
+      "零样本语音克隆",
+      "多语言支持（中文、英文、粤语、四川话）",
+      "情感编辑（愤怒、快乐、悲伤、兴奋等）",
+      "风格编辑（耳语、童声、老年、严肃等）",
+      "副语言特征（笑声、呼吸、叹气等）",
+      "迭代编辑能力"
+    ]
+  },
+  {
+    "id": 62,
+    "name": "Pipecat",
+    "description": "Pipecat 是开源实时语音和多模态 AI 应用框架，支持构建语音助手、AI 客服、翻译机器人等应用。本地部署使用 Ollama (qwen3:8b) 作为 LLM，Deepgram 进行语音识别，支持 WebRTC 低延迟传输。显存需求约 6GB（本地模型），适用于实时语音对话、智能客服、语音助手等场景。",
+    "api_url": "http://192.168.3.136:7230/client/",
+    "service_path": "/home/bairuowei/pipecat-deployment/pipecat/examples/quickstart",
+    "start_script": "start-local.sh",
+    "stop_script": "stop.sh",
+    "status": "abnormal",
+    "categories": [
+      "ai_chat",
+      "text_to_audio",
+      "audio_processing"
+    ],
+    "gpu_id": 0,
+    "port": 7230,
+    "has_web": true,
+    "log_path": "/home/bairuowei/pipecat-deployment/pipecat/examples/quickstart/logs",
+    "command_details": "启动命令：./start-local.sh\n停止命令：pkill -f 'python bot-local.py'\n状态检查：netstat -tunlp | grep 7230\n查看日志：查看终端输出",
+    "features": [
+      "实时语音对话",
+      "本地 LLM (Ollama qwen3:8b)",
+      "语音识别 (Deepgram)",
+      "WebRTC 低延迟传输",
+      "Silero VAD 语音活动检测",
+      "支持多模态交互"
+    ]
+  },
+  {
+    "id": 63,
+    "name": "UPage",
+    "description": "基于大模型的可视化网页构建平台，支持通过自然语言描述需求快速生成个性化、高颜值的网页。支持可视化编辑、多页面生成、标准代码导出、响应式设计等功能。集成 Ollama 本地大模型（qwen3:8b），完全本地化部署，无需外部 API。",
+    "api_url": "http://192.168.3.136:7220",
+    "service_path": "/home/bairuowei/upage-deployment",
+    "start_script": "deploy.sh",
+    "stop_script": "docker stop upage",
+    "status": "normal",
+    "categories": [
+      "text_generation",
+      "other"
+    ]
+  },
+  {
+    "id": 64,
+    "name": "FLUX图像生成器",
+    "description": "FLUX.1 系列开源模型的本地化部署，提供高质量文生图与图生图能力，支持 1024x1024 分辨率输出、万象提示词、引导强度及步数调节，可离线运行并记录生成日志。适合创意设计、海报插画、概念稿等场景。",
+    "api_url": "http://192.168.3.136:7200",
+    "service_path": "/home/bairuowei/flux",
+    "start_script": "start_flux_service.sh",
+    "stop_script": "stop_flux_service.sh",
+    "status": "normal",
+    "categories": [
+      "text_to_image",
+      "image_to_image",
+      "text_edit_image"
+    ],
+    "gpu_id": 0,
+    "port": 7200,
+    "has_web": true,
+    "log_path": "/home/bairuowei/flux/runtime/flux_demo.log",
+    "command_details": "启动：./start_flux_service.sh\n停止：./stop_flux_service.sh\n日志：tail -f runtime/flux_demo.log"
+  },
+  {
+    "id": 65,
+    "name": "AutoClip",
+    "description": "AI驱动的视频高光切片自动化工具，支持从YouTube、B站等平台下载视频，通过AI分析提取精彩片段并智能生成合集。基于通义千问大模型的智能视频剪辑平台，适用于视频二创、内容提取等场景。",
+    "api_url": "http://192.168.3.136:7181",
+    "service_path": "/home/bairuowei/autoclip_model",
+    "start_script": "start_autoclip.sh",
+    "stop_script": "stop_autoclip.sh",
+    "status": "abnormal",
+    "categories": [
+      "video_processing"
+    ],
+    "port": 7181,
+    "ports": "7181"
+  },
+  {
+    "id": 66,
+    "name": "MOSS-Speech",
+    "description": "端到端语音到语音大语言模型，无需文本中转。显存需求约15-20GB，基于Qwen3-8B，支持直接的语音对话、情感理解、上下文感知等功能。采用流式生成技术，实现自然流畅的语音交互，适用于智能语音助手、客服系统、语音内容生成等场景。",
+    "api_url": "http://192.168.3.136:7170",
+    "service_path": "/home/bairuowei/MOSS-Speech-Deployment",
+    "start_script": "start_moss_speech_standalone.sh",
+    "stop_script": "scripts/stop_moss_speech.sh",
+    "status": "abnormal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/MOSS-Speech-Deployment/logs/moss_speech.log",
+    "command_details": "启动：cd /home/bairuowei/MOSS-Speech-Deployment/scripts && bash start_moss_speech.sh\n停止：pkill -f gradio_demo.py\nWeb界面：http://192.168.3.136:7170\n功能：语音对话、情感理解、上下文感知\n模型：MOSS-Speech (基于 Qwen3-8B)",
+    "ports": "7170",
+    "port": 7170,
+    "user_type": "bairuowei",
+    "gpu_id": 0,
+    "categories": [
+      "ai_chat",
+      "audio_to_audio"
+    ]
+  },
+  {
+    "id": 67,
+    "name": "PSHuman",
+    "description": "单张人物照片生成高保真3D人体与渲染视频的模型，基于PSHuman多视角扩散与SMPL重建流程。显存需求约40GB，提供Gradio Web界面，可在2分钟内输出7视角渲染视频，适合数字人建模、虚拟形象制作等场景。",
+    "api_url": "http://192.168.3.136:7160",
+    "service_path": "/home/bairuowei/pshuman_model/PSHuman",
+    "start_script": "start.sh",
+    "stop_script": "stop.sh",
+    "status": "abnormal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/pshuman_webui.log",
+    "command_details": "启动：./start.sh（自动激活pshuman环境并在7160端口运行webui）\n停止：./stop.sh（终止webui.py进程）\nWeb界面：http://192.168.3.136:7160",
+    "ports": "7160",
+    "port": 7160,
+    "user_type": "bairuowei",
+    "categories": [
+      "shuziren",
+      "image_to_video"
+    ]
+  },
+  {
+    "id": 69,
+    "name": "MagicQuill",
+    "description": "多模态交互绘图模型，融合涂鸦、指令生成高质量图像。基于SD1.5，支持LLaVA视觉理解，提供Gradio Web界面，适用于创意设计和图像编辑。",
+    "api_url": "http://192.168.3.136:7140",
+    "service_path": "/home/bairuowei/magic_quill_model/MagicQuill-main",
+    "start_script": "start_magicquill_7140.sh",
+    "stop_script": "stop.sh",
+    "status": "abnormal",
+    "log_path": "/home/bairuowei/magic_quill_model/MagicQuill-main",
+    "command_details": "启动：./start_magicquill_7140.sh\n停止：./stop.sh\n环境：conda activate magic_quill_new\n说明：多模态交互绘图，端口7140",
+    "ports": "7140",
+    "port": 7140,
+    "user_type": "bairuowei",
+    "categories": [
+      "text_to_image",
+      "image_to_image",
+      "text_edit_image"
+    ],
+    "has_web": true
+  },
+  {
+    "id": 71,
+    "name": "ComfyUI-Personal",
+    "description": "ComfyUI 是一个强大的基于节点的Stable Diffusion工作流GUI。支持节点式可视化构建AI图像生成流程，高度灵活可定制。支持Stable Diffusion、SDXL、LoRA、ControlNet、IP-Adapter等多种模型。已配置使用NAS共享模型目录（600GB资源），包含flux1-dev、dreamshaper、anything-v5等多个checkpoint模型，支持图像生成、图像编辑、动画制作等多种功能。",
+    "api_url": "http://192.168.3.136:7100",
+    "service_path": "/home/bairuowei/comfyui_model",
+    "start_script": "start_ComfyUI.sh",
+    "stop_script": "stop_ComfyUI.sh",
+    "status": "abnormal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/comfyui_model/comfyui.log",
+    "command_details": "启动：./start_ComfyUI.sh\n停止：./stop_ComfyUI.sh\nWeb界面：http://192.168.3.136:7100\n\n功能特点：\n- 节点式工作流：可视化构建AI图像生成流程\n- 模型支持：Stable Diffusion、SDXL、LoRA、ControlNet等\n- 高性能：优化的内存管理和GPU利用率\n- 模型资源：使用NAS共享600GB模型库\n\n环境配置：\n- Python: 3.10.19\n- PyTorch: 2.5.1+cu121\n- CUDA: 12.2\n- GPU: NVIDIA RTX 4090 (48GB显存)\n- 虚拟环境：comfyui_env（独立隔离）\n\n模型挂载：\n- 本地路径：/home/bairuowei/comfyui_model/ComfyUI/models\n- NAS路径：/mnt/nas_smb/appuser/bigmodel/ComfyUI/models\n- 挂载方式：符号链接（symlink）\n- 可用模型：flux1-dev-fp8、dreamshaper_8、anything-v5等\n\n适用场景：\n- AI图像生成\n- 图像编辑与修复\n- 风格迁移\n- ControlNet控制生成\n- 动画制作（AnimateDiff）\n- 高分辨率放大\n\n注意事项：\n- 模型目录依赖NAS挂载，确保NAS可用\n- 首次使用可直接选择已有模型，无需下载\n- 支持自定义工作流和节点扩展",
+    "ports": "7100",
+    "port": 7100,
+    "user_type": "bairuowei",
+    "categories": [
+      "text_to_image",
+      "image_to_image",
+      "image_processing"
+    ],
+    "port_active": true,
+    "real_status": "running"
+  },
+  {
+    "id": 72,
+    "name": "Z-Image-Turbo",
+    "description": "通义造相 Z-Image-Turbo 高效图像生成模型，6B参数，8步推理即可生成高质量图像。支持中英文双语文本渲染，照片级写实质量，亚秒级推理速度。已本地化部署，Web界面端口7120。",
+    "api_url": "http://192.168.3.136:7120",
+    "service_path": "/home/bairuowei/Z-Image-Turbo",
+    "start_script": "start_z-image-turbo.sh",
+    "stop_script": "stop_z-image-turbo.sh",
+    "status": "abnormal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/Z-Image-Turbo/logs",
+    "command_details": "启动：bash start_z-image-turbo.sh\n停止：bash stop_z-image-turbo.sh\n说明：Z-Image-Turbo图像生成，端口7120，支持GPU运行，显存需求16GB+",
+    "ports": "7120",
+    "port": 7120,
+    "user_type": "bairuowei",
+    "categories": [
+      "text_to_image"
+    ]
+  },
+  {
+    "id": 99,
+    "name": "PuLID",
+    "description": "PuLID (Pure and Lightning ID Customization) 是一个基于 SDXL 的身份定制化图像生成模型，通过对比对齐实现高保真的人物形象定制。支持人脸 ID 提取、风格化生成、提示词引导等功能。本地化部署，支持 Gradio Web 界面。",
+    "api_url": "http://192.168.3.136:7110",
+    "service_path": "/home/bairuowei/PuLID",
+    "start_script": "start_PuLID.sh",
+    "stop_script": "stop_PuLID.sh",
+    "status": "normal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/PuLID/logs/server.out",
+    "command_details": "启动命令：./start_PuLID.sh\n停止命令：./stop_PuLID.sh\n查看日志：tail -f logs/server.out",
+    "ports": "7110",
+    "categories": [
+      "text_to_image",
+      "image_processing"
+    ]
+  },
+  {
+    "id": 100,
+    "name": "DeepAnalyze",
+    "description": "自主数据科学智能体大模型",
+    "api_url": "http://192.168.3.136:7070",
+    "service_path": "/home/bairuowei/DeepAnalyze-Deployment",
+    "start_script": "start_DeepAnalyze.sh",
+    "stop_script": "stop_DeepAnalyze.sh",
+    "status": "abnormal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/DeepAnalyze-Deployment/logs/vllm.log",
+    "command_details": "自主数据科学分析模型\n端口: 7070 (Web UI), 8200 (Backend API), 8888 (vLLM)\n启动: bash start_DeepAnalyze.sh\n停止: bash stop_DeepAnalyze.sh\n状态检查: bash check_status.sh",
+    "ports": "7070,8200,8100,8888"
+  },
+  {
+    "id": 101,
+    "name": "memori",
+    "description": "Memori记忆模型，为LLM提供持久化、可查询的记忆能力。支持SQL-Native存储，自动实体提取和关系映射，实现跨会话上下文保持。",
+    "api_url": "http://192.168.3.136:7080",
+    "service_path": "/home/bairuowei/memori",
+    "start_script": "start_memori.sh",
+    "stop_script": "stop_memori.sh",
+    "status": "abnormal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/memori/memori.log",
+    "command_details": "启动：./start_memori.sh\n停止：./stop_memori.sh\n端口：7080\n说明：Memori记忆层服务",
+    "ports": "7080",
+    "user_type": "bairuowei",
+    "categories": [
+      "memory_model"
+    ]
+  },
+  {
+    "id": 102,
+    "name": "Paper2Video",
+    "description": "学术论文转演示视频模型。支持 LaTeX 和 PDF 输入，自动生成幻灯片、字幕、语音和视频。支持本地大模型（Qwen3:8b、DeepSeek-R1:8b、Gemma3:4b）和云端 API（Gemini、OpenAI）。完全免费使用本地模型，数据隐私安全。",
+    "api_url": "http://192.168.3.136:7060",
+    "service_path": "/home/bairuowei/Paper2Video-Deployment",
+    "start_script": "start_Paper2Video_local.sh",
+    "stop_script": "stop_Paper2Video.sh",
+    "status": "abnormal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/Paper2Video-Deployment/logs",
+    "command_details": "启动：./start_Paper2Video_local.sh\n停止：./stop_Paper2Video.sh\n端口：7060\n说明：学术论文转演示视频，支持本地模型和云端API",
+    "ports": "7060",
+    "port": 7060,
+    "user_type": "bairuowei",
+    "categories": [
+      "text_to_video",
+      "document_processing",
+      "ai_presentation"
+    ]
+  },
+  {
+    "id": 103,
+    "name": "DreamO",
+    "description": "个性化图像生成模型，支持 Reference ID/Style/IP 控制，基于 FLUX.1-dev 微调。",
+    "api_url": "http://192.168.3.136:7050",
+    "service_path": "/home/bairuowei/DreamO-Deployment",
+    "start_script": "start_dreamo.sh",
+    "stop_script": "stop_dreamo.sh",
+    "status": "abnormal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/DreamO-Deployment/dreamo_run.log",
+    "command_details": "启动：bash start_dreamo.sh\n停止：bash stop_dreamo.sh\n端口：7050",
+    "ports": "7050"
+  },
+  {
+    "id": 104,
+    "name": "LightX2V",
+    "description": "轻量级视频生成推理框架，支持 T2V 与 I2V，多算子与低资源优化（offload/量化），已部署本地 Gradio 界面。",
+    "api_url": "http://192.168.3.136:7040",
+    "service_path": "/home/bairuowei/lightx2v",
+    "start_script": "start_lightx2v.sh",
+    "stop_script": "stop_lightx2v.sh",
+    "status": "abnormal",
+    "has_web": true,
+    "log_path": "/home/bairuowei/lightx2v/logs",
+    "command_details": "启动：./start_lightx2v.sh\n停止：./stop_lightx2v.sh\n说明：LightX2V 文/图生视频，端口7040，conda环境 lightx2v_env",
+    "ports": "7040",
+    "port": 7040,
+    "user_type": "bairuowei",
+    "categories": [
+      "text_to_video",
+      "image_to_video"
+    ]
+  }
+]
